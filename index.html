@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B2A4A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="도쿄여행 8박9일" />
+  <title>효은, 언니, 형부의 도쿄여행 · 8박 9일</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B2A4A'/%3E%3Cpath d='M32 10 L36 30 L42 52 H36 L34 43 H30 L28 52 H22 L28 30 Z' fill='%23E85A3C'/%3E%3Ccircle cx='32' cy='24' r='2.5' fill='%23FFE082'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --navy-deep: #111D35;
+      --coral: #E85A3C;
+      --coral-soft: #FFF1ED;
+      --gold: #D98A2B;
+      --gold-soft: #FFF7E6;
+      --bg: #F6F5F1;
+      --card: #FFFFFF;
+      --border: #E8E5DD;
+      --text: #1F2430;
+      --muted: #656D7E;
+      --teal: #1E7A74;
+      --teal-soft: #E9F6F5;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(27, 42, 74, 0.06);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #EAE7DF;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(84px + var(--safe-bottom));
+      box-shadow: 0 0 36px rgba(17, 29, 53, 0.12);
+    }
+
+    /* Top Sticky Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 241, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 1px;
+      letter-spacing: -0.02em;
+    }
+
+    .dday-pill {
+      background: var(--coral);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(232, 90, 60, 0.28);
+    }
+
+    /* Main Content Container */
+    .tab-view {
+      display: none;
+      padding: 14px 14px 24px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Card */
+    .hero-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(17, 29, 53, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 226px;
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 29, 53, 0.08) 0%, rgba(17, 29, 53, 0.55) 55%, rgba(17, 29, 53, 0.94) 100%);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-dates {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFD7A8;
+      margin-bottom: 4px;
+    }
+
+    .hero-headline {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 6px;
+    }
+
+    /* 4-step Route Stepper */
+    .route-stepper {
+      background: #1C3161;
+      padding: 14px 12px 15px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      position: relative;
+    }
+
+    .route-stepper::before {
+      content: "";
+      position: absolute;
+      top: 21px;
+      left: 14%;
+      right: 14%;
+      border-top: 2px dashed rgba(255, 255, 255, 0.35);
+      z-index: 0;
+    }
+
+    .step-item {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      margin: 0 auto 7px;
+      border: 2px solid #1C3161;
+    }
+
+    .step-item.highlight .step-dot {
+      background: #FF9F43;
+      box-shadow: 0 0 0 4px rgba(255, 159, 67, 0.25);
+    }
+
+    .step-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .step-date {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
+    }
+
+    /* Generic Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Info 2x2 Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-cell {
+      background: var(--card);
+      padding: 13px 14px;
+    }
+
+    .summary-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: var(--gold-soft);
+      border: 1px solid #F3D9A4;
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .alert-banner-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #8A5200;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .alert-banner ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12.5px;
+      color: #6B4713;
+    }
+
+    .alert-banner li {
+      margin-bottom: 3px;
+    }
+
+    /* Dark CTA Card */
+    .dark-cta {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .dark-cta small {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11.5px;
+      display: block;
+    }
+
+    .dark-cta strong {
+      font-size: 15px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .dark-cta-btn {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFD7A8;
+      white-space: nowrap;
+    }
+
+    /* Shortcut 2x2 */
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shortcut-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+
+    .shortcut-btn:active {
+      transform: scale(0.98);
+    }
+
+    .shortcut-btn .sc-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+
+    .shortcut-btn .sc-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 10px;
+      background: #ECEAE2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #2FB5A8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Schedule 5x2 Date Grid */
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .date-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .date-btn .d-num {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: block;
+    }
+
+    .date-btn .d-day {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .date-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      box-shadow: 0 5px 14px rgba(27, 42, 74, 0.22);
+    }
+
+    .date-btn.active .d-num { color: #fff; }
+    .date-btn.active .d-day { color: #FFD7A8; }
+
+    /* Day Header */
+    .day-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .day-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .day-head p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .day-badge {
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Timeline Items */
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-time {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tl-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+
+    .tl-desc {
+      font-size: 13.5px;
+      color: #394152;
+      margin: 0;
+    }
+
+    /* Subway / Transit Box */
+    .transit-box {
+      margin-top: 11px;
+      background: #F4F6FA;
+      border: 1px solid #DDE3F0;
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .line-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .line-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .line-keikyu { background: #E8334A; }
+    .line-asakusa { background: #E85298; }
+    .line-oedo { background: #B6007A; }
+    .line-jr { background: #65A832; }
+    .line-keisei { background: #003893; }
+    .line-taxi { background: #D97706; }
+    .line-walk { background: #526075; }
+
+    .transit-route {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .transit-tip {
+      font-size: 12px;
+      color: #465066;
+      line-height: 1.45;
+    }
+
+    .tip-pill {
+      margin-top: 10px;
+      background: #EEF2FF;
+      color: #293A78;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-sm.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-sm.coral {
+      background: var(--coral-soft);
+      border-color: #FAD3C8;
+      color: var(--coral);
+    }
+
+    /* Collapsible Plan B */
+    details.plan-b {
+      margin-top: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #F3D9A4;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    details.plan-b summary {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #8A5200;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.plan-b summary::-webkit-details-marker { display: none; }
+
+    details.plan-b p {
+      margin: 7px 0 0;
+      font-size: 12.5px;
+      color: #6B4713;
+      line-height: 1.5;
+    }
+
+    /* Phrasebook */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .phrase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .phrase-ko {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .phrase-jp {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #1A3A7A;
+      margin-top: 5px;
+      line-height: 1.4;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .phrase-pron {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .phrase-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    /* Checklist */
+    .check-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 14px 0 8px 2px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #C5CAD6;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.done .check-box {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .check-item.done .check-label {
+      text-decoration: line-through;
+      color: #9AA2B1;
+    }
+
+    .check-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .check-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .add-check-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid #D5D9E2;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #FAFBFD;
+      color: var(--text);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    /* Info / Stay / Solo Return */
+    .stay-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .jp-addr-box {
+      background: #F6F8FC;
+      border: 1px dashed #B9C5DE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 9px 0 4px;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .em-card {
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .em-card.police { background: var(--coral); }
+    .em-card.ambulance { background: var(--navy); }
+    .em-card small { font-size: 12px; opacity: 0.9; display: block; }
+    .em-card strong { font-size: 28px; font-weight: 900; display: block; margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      background: #EDF1FA;
+      color: var(--navy);
+    }
+
+    /* Fullscreen Show Modal - ZERO CLIPPING ON 360px MOBILE */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(17, 29, 53, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-tag {
+      background: #F4F1E8;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .modal-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .size-btn, .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #F5F6FA;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .station-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+
+    .station-chip {
+      border: 1px solid #D4DCEB;
+      background: #F4F7FC;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .station-chip.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #fff;
+    }
+
+    .modal-jp-wrap {
+      width: 100%;
+      padding: 10px 4px 12px;
+      text-align: center;
+    }
+
+    .modal-jp {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.38;
+      /* Crucial fix for Japanese text clipping on narrow mobile screens */
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+      white-space: normal;
+      max-width: 100%;
+    }
+
+    .modal-sub {
+      text-align: center;
+      font-size: 15px;
+      color: var(--muted);
+      margin: 8px 0 0;
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .modal-extra {
+      margin-top: 12px;
+      background: #F7F8FC;
+      border: 1px solid #E3E7F2;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      color: #364156;
+      line-height: 1.55;
+      text-align: left;
+      white-space: pre-line;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-btn {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-btn.speak {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .modal-btn.close {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(88px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(17, 29, 53, 0.94);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div>
+        <div class="brand-meta">TOKYO · 8 NIGHTS &amp; 9 DAYS</div>
+        <div class="brand-title">효은, 언니, 형부의 도쿄여행</div>
+      </div>
+      <div class="dday-pill" id="ddayBadge">출발 D-17</div>
+    </header>
+
+    <!-- TAB 1: HOME -->
+    <main id="tab-home" class="tab-view active">
+      <section class="hero-card">
+        <div class="hero-visual">
+          <!-- Winter Tokyo Tower Night SVG -->
+          <svg viewBox="0 0 420 230" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0E1B3A"/>
+                <stop offset="55%" stop-color="#1E3566"/>
+                <stop offset="100%" stop-color="#354A7A"/>
+              </linearGradient>
+              <radialGradient id="towerGlow" cx="50%" cy="45%" r="40%">
+                <stop offset="0%" stop-color="#FF9F43" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#FF9F43" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="420" height="230" fill="url(#skyGrad)"/>
+            <!-- Stars & Winter Snowflakes -->
+            <circle cx="48" cy="34" r="1.6" fill="#FFF7D6" opacity="0.9"/>
+            <circle cx="96" cy="56" r="1.2" fill="#FFF7D6" opacity="0.7"/>
+            <circle cx="152" cy="26" r="1.8" fill="#FFF7D6" opacity="0.85"/>
+            <circle cx="310" cy="40" r="1.5" fill="#FFF7D6" opacity="0.9"/>
+            <circle cx="364" cy="28" r="2" fill="#FFF7D6" opacity="0.75"/>
+            <circle cx="390" cy="68" r="1.2" fill="#FFF7D6" opacity="0.8"/>
+            <circle cx="72" cy="88" r="2.2" fill="#FFFFFF" opacity="0.45"/>
+            <circle cx="290" cy="76" r="2.4" fill="#FFFFFF" opacity="0.4"/>
+            <!-- Crescent Moon -->
+            <path d="M350 48 A14 14 0 1 0 366 64 A11 11 0 1 1 350 48 Z" fill="#FFE6A3"/>
+            <!-- City Skyline -->
+            <g fill="#122142">
+              <rect x="0" y="142" width="46" height="88"/>
+              <rect x="42" y="122" width="38" height="108"/>
+              <rect x="76" y="150" width="42" height="80"/>
+              <rect x="114" y="130" width="48" height="100"/>
+              <rect x="260" y="128" width="44" height="102"/>
+              <rect x="300" y="148" width="36" height="82"/>
+              <rect x="332" y="114" width="46" height="116"/>
+              <rect x="374" y="138" width="46" height="92"/>
+            </g>
+            <!-- Building Lights -->
+            <g fill="#FFD384" opacity="0.55">
+              <rect x="52" y="132" width="5" height="6"/><rect x="64" y="132" width="5" height="6"/>
+              <rect x="52" y="146" width="5" height="6"/><rect x="64" y="146" width="5" height="6"/>
+              <rect x="124" y="140" width="6" height="5"/><rect x="138" y="140" width="6" height="5"/>
+              <rect x="270" y="138" width="5" height="6"/><rect x="284" y="138" width="5" height="6"/>
+              <rect x="342" y="124" width="6" height="6"/><rect x="356" y="124" width="6" height="6"/>
+              <rect x="342" y="138" width="6" height="6"/><rect x="356" y="138" width="6" height="6"/>
+            </g>
+            <!-- Tower Glow -->
+            <circle cx="210" cy="112" r="90" fill="url(#towerGlow)"/>
+            <!-- Tokyo Tower -->
+            <g>
+              <line x1="210" y1="18" x2="210" y2="54" stroke="#FFD08A" stroke-width="2.6"/>
+              <polygon points="210,36 218,96 202,96" fill="#F05A3B"/>
+              <polygon points="201,96 219,96 227,138 193,138" fill="#FFF3E0"/>
+              <polygon points="192,138 228,138 244,205 227,205 218,172 202,172 193,205 176,205" fill="#F05A3B"/>
+              <rect x="195" y="114" width="30" height="9" rx="2" fill="#FFE082"/>
+              <rect x="202" y="70" width="16" height="7" rx="2" fill="#FFE082"/>
+              <path d="M188 184 Q210 154 232 184" fill="none" stroke="#FFD384" stroke-width="2.5"/>
+            </g>
+          </svg>
+          <div class="hero-overlay">
+            <div class="hero-dates">2026. 12. 30.(수) ~ 2027. 1. 7.(목) · 도쿄</div>
+            <h1 class="hero-headline">세 사람이 함께 걷는<br/>8박 9일 도쿄여행</h1>
+            <div class="hero-sub">효은 · 언니 · 형부, 천천히 그리고 편안하게.</div>
+          </div>
+        </div>
+        <div class="route-stepper">
+          <div class="step-item highlight">
+            <div class="step-dot"></div>
+            <div class="step-name">오모리마치</div>
+            <div class="step-date">12.30 ~ 1.1</div>
+          </div>
+          <div class="step-item">
+            <div class="step-dot"></div>
+            <div class="step-name">료고쿠·아사쿠사</div>
+            <div class="step-date">1.1 ~ 1.3</div>
+          </div>
+          <div class="step-item">
+            <div class="step-dot"></div>
+            <div class="step-name">마고메</div>
+            <div class="step-date">1.3 ~ 1.7</div>
+          </div>
+          <div class="step-item">
+            <div class="step-dot"></div>
+            <div class="step-name">나리타 귀국</div>
+            <div class="step-date">1.7 단독귀국</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="summary-label">여행 기간</div>
+          <div class="summary-val">12.30 ~ 1.7<br/>8박 9일</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">준비일</div>
+          <div class="summary-val">12.29 (화)<br/>출발 전날</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">숙소 이동</div>
+          <div class="summary-val">오모리마치 → 료고쿠 → 마고메</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">함께하는 사람</div>
+          <div class="summary-val">효은 · 언니 · 형부<br/>(휠체어 배리어프리)</div>
+        </div>
+      </div>
+
+      <div class="dark-cta" onclick="goToDay('12.29')">
+        <div>
+          <small>다가오는 일정 · 12.29 (화) 준비일</small>
+          <strong>짐싸기 · 휠체어 정비 · 비짓재팬웹</strong>
+        </div>
+        <div class="dark-cta-btn">일정 보기 ›</div>
+      </div>
+
+      <div class="alert-banner">
+        <div class="alert-banner-title">🎍 연말연시(오쇼가츠) 일정 체크 포인트</div>
+        <ul>
+          <li><strong>1/1 해리포터 스튜디오:</strong> 두 번째 숙소(료고쿠역)에서 오에도선 무환승 직통(35분), 100% 사전예약 필수.</li>
+          <li><strong>1/2 갓파바시·센소지:</strong> 1/1~1/3 신정 휴무 상점·참배 인파 주의 (플랜 B: 도쿄 소라마치 실내 투어).</li>
+          <li><strong>1/4 츠지한 아크힐즈:</strong> 신정 휴무 시 롯폰기 <strong>도쿄 미드타운점</strong>으로 대체.</li>
+        </ul>
+      </div>
+
+      <div class="card" onclick="switchTab('prep')" style="cursor:pointer;">
+        <div class="card-title">
+          <span>📋 출발 준비 진행률</span>
+          <span id="homePrepCount" style="font-size:13px; color:var(--teal);">0 / 18</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="homePrepBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="shortcut-grid">
+        <button class="shortcut-btn" onclick="switchTab('schedule')">
+          <div style="font-size:20px;">🗓️</div>
+          <div class="sc-title">날짜별 일정</div>
+          <div class="sc-desc">지하철 노선·EV 팁 &amp; 구글지도</div>
+        </button>
+        <button class="shortcut-btn" onclick="switchTab('phrase')">
+          <div style="font-size:20px;">💬</div>
+          <div class="sc-title">일본어 회화</div>
+          <div class="sc-desc">휠체어 슬로프·택시 크게 보기</div>
+        </button>
+        <button class="shortcut-btn" onclick="switchTab('prep')">
+          <div style="font-size:20px;">✅</div>
+          <div class="sc-title">준비 체크리스트</div>
+          <div class="sc-desc">휠체어·겨울·단독귀국 필수</div>
+        </button>
+        <button class="shortcut-btn" onclick="switchTab('info')">
+          <div style="font-size:20px;">🚕</div>
+          <div class="sc-title">숙소·귀국 안내</div>
+          <div class="sc-desc">숙소 3곳 택시 주소 &amp; 1/7 프로토콜</div>
+        </button>
+      </div>
+    </main>
+
+    <!-- TAB 2: SCHEDULE -->
+    <main id="tab-schedule" class="tab-view">
+      <div class="date-grid" id="dateGrid"></div>
+      <div id="dayContent"></div>
+    </main>
+
+    <!-- TAB 3: PHRASEBOOK -->
+    <main id="tab-phrase" class="tab-view">
+      <div class="card" style="padding:13px 14px;">
+        <div style="font-size:13px; color:var(--muted);">
+          <strong style="color:var(--navy);">보여주기</strong>를 누르면 역무원·택시 기사님께 바로 내밀 수 있는 큰 글씨 화면이 열립니다. (모바일 화면 잘림 방지 &amp; A-/A+ 크기 조절 지원)
+        </div>
+      </div>
+      <div class="filter-row" id="phraseFilters"></div>
+      <div id="phraseList"></div>
+    </main>
+
+    <!-- TAB 4: PREP CHECKLIST -->
+    <main id="tab-prep" class="tab-view">
+      <div class="card">
+        <div class="card-title">
+          <span>준비 진행 현황</span>
+          <span id="prepCountText" style="color:var(--teal); font-size:14px;">0 / 18</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prepProgressBar" style="width:0%"></div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">
+          체크 내역은 현재 사용 중인 스마트폰 브라우저에 자동 저장됩니다.
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="card-title" style="font-size:14px;">➕ 내 준비물 직접 추가</div>
+        <form class="add-check-form" id="addCheckForm">
+          <input type="text" class="input-field" id="newCheckInput" placeholder="예: 상비약, 보조 안경, 목베개..." required />
+          <button type="submit" class="btn-sm primary" style="white-space:nowrap;">추가</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- TAB 5: INFO (STAYS + TRANSFERS + 1/7 SOLO RETURN + EMERGENCY) -->
+    <main id="tab-info" class="tab-view">
+      <div class="card">
+        <div class="card-title">🏨 예약 숙소 3곳 (택시 기사님 보여주기)</div>
+        <p style="margin:0; font-size:12.5px; color:var(--muted);">
+          호실 번호나 현관 비밀번호 등은 아래 메모 칸에 적어두시면 폰에 안전하게 저장됩니다.
+        </p>
+      </div>
+
+      <div id="staysContainer"></div>
+
+      <!-- 1/7 Solo Return Card -->
+      <div class="card" style="border:1.5px solid #F2C6B8; background:#FFFDFB;">
+        <div class="card-title" style="color:var(--coral);">
+          <span>✈️ 1/7(목) 여동생 단독 귀국 전용 카드</span>
+        </div>
+        <p style="margin:0 0 8px; font-size:12.5px; color:var(--muted);">
+          오전 9시 마고메 출발 → 나리타공항 체크인·휠체어 인계 → 언니는 이륙 확인 때까지 공항 대기 → 대구공항 엄마 마중
+        </p>
+
+        <label class="field-label">항공편명 / 출발·도착 시간</label>
+        <input class="input-field" id="sr_flight" placeholder="예: 티웨이 TW202 / 나리타 13:30 → 대구 16:15" />
+
+        <label class="field-label">나리타공항 터미널 / 체크인 카운터</label>
+        <input class="input-field" id="sr_terminal" placeholder="예: 제2터미널 3층 출발층 / 카운터 확인" />
+
+        <label class="field-label">항공사 휠체어 지원 신청 (WCHR / WCHS / WCHC)</label>
+        <input class="input-field" id="sr_wheelchair" placeholder="예: WCHS 신청 완료 (출발 48시간 전 재확인)" />
+
+        <label class="field-label">보호자 연락처 (언니 / 형부)</label>
+        <input class="input-field" id="sr_guardian" placeholder="예: 언니 010-0000-0000 / 형부 010-0000-0000" />
+
+        <label class="field-label">대구공항 마중 연락처 (엄마)</label>
+        <input class="input-field" id="sr_mom" placeholder="예: 엄마 010-0000-0000 (대구공항 국제선 도착장)" />
+
+        <div class="card-actions" style="margin-top:12px;">
+          <button class="btn-sm primary" onclick="saveSoloReturn()">💾 저장하기</button>
+          <button class="btn-sm coral" onclick="openSoloEmergencyCard()">🪪 한·일·영 비상카드 크게 보기</button>
+        </div>
+      </div>
+
+      <!-- Wheelchair Tips -->
+      <div class="card">
+        <div class="card-title">♿ 휠체어 도쿄 이동 실전 팁</div>
+        <ul style="margin:0; padding-left:18px; font-size:13px; color:#394152; line-height:1.6;">
+          <li>개찰구 역무원에게 목적지 역을 말하면 <strong>승하차 발판(슬로프)</strong>을 설치하고 하차역에도 미리 연락해 줍니다.</li>
+          <li>식당 입장 전 <strong>“車椅子でも入れますか”</strong> 한마디로 단차와 좌석 여부를 바로 확인할 수 있습니다.</li>
+          <li>아사쿠사선↔오에도선 <strong>구라마에역은 지상 환승</strong>이라 비추천하며, <strong>다이몬역 지하 엘리베이터 환승</strong>이나 짧은 택시가 훨씬 편합니다.</li>
+          <li>숙소 이동일(1/1, 1/3)은 짐을 먼저 숙소에 맡긴 뒤 가볍게 움직이세요.</li>
+        </ul>
+      </div>
+
+      <!-- Emergency Numbers -->
+      <div class="card">
+        <div class="card-title">🚨 일본 긴급 연락처</div>
+        <div class="emergency-grid">
+          <a href="tel:110" class="em-card police">
+            <small>일본 경찰</small>
+            <strong>110</strong>
+          </a>
+          <a href="tel:119" class="em-card ambulance">
+            <small>일본 구급 · 소방</small>
+            <strong>119</strong>
+          </a>
+        </div>
+        <div style="margin-top:10px; font-size:12.5px; color:var(--muted); line-height:1.5;">
+          • 주일 대한민국 대사관(영사과): <a href="tel:+81334527611" style="color:var(--navy); font-weight:700;">+81-3-3452-7611</a><br/>
+          • 외교부 영사콜센터(24시간): <a href="tel:+82232100404" style="color:var(--navy); font-weight:700;">+82-2-3210-0404</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="nav-btn" data-tab="schedule" onclick="switchTab('schedule')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>일정</span>
+      </button>
+      <button class="nav-btn" data-tab="phrase" onclick="switchTab('phrase')">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        <span>회화</span>
+      </button>
+      <button class="nav-btn" data-tab="prep" onclick="switchTab('prep')">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>준비</span>
+      </button>
+      <button class="nav-btn" data-tab="info" onclick="switchTab('info')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>안내</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Fullscreen Show Modal -->
+  <div class="modal-backdrop" id="showModal" onclick="handleModalBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">일본어 회화 보여주기</span>
+        <div class="modal-tools">
+          <button class="size-btn" onclick="adjustModalSize(-2)" title="글자 작게">A-</button>
+          <button class="size-btn" onclick="adjustModalSize(2)" title="글자 크게">A+</button>
+          <button class="close-btn" onclick="closeModal()" aria-label="닫기">✕</button>
+        </div>
+      </div>
+
+      <div class="station-chips" id="stationChips" style="display:none;"></div>
+
+      <div class="modal-jp-wrap">
+        <p class="modal-jp" id="modalJpText"></p>
+        <p class="modal-sub" id="modalSubText"></p>
+        <div class="modal-extra" id="modalExtraText" style="display:none;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn speak" id="modalSpeakBtn" onclick="speakModalText()">🔊 일본어 듣기</button>
+        <button class="modal-btn close" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">저장되었습니다.</div>
+
+  <script>
+    // =========================
+    // DATA: STAYS
+    // =========================
+    const STAYS = [
+      {
+        id: 'stay1',
+        tag: '1차 숙소 · 12.30(수) ~ 1.1(금) · 2박',
+        name: 'Plaire Deuxq Omorimachi II',
+        jpName: 'プレール・ドゥーク大森町Ⅱ',
+        jpAddr: '〒143-0015 東京都大田区大森西3-3-16',
+        station: '게이큐 본선 오모리마치역(大森町駅) 도보 5분',
+        taxiPhrase: 'すみません、この住所までお願いします。\n〒143-0015 東京都大田区大森西3-3-16\nプレール・ドゥーク大森町Ⅱ',
+        mapUrl: 'https://maps.app.goo.gl/RVBJcEJvbs5yTmrR8?g_st=akt',
+        defaultMemo: '하네다공항에서 택시 약 6km(15~20분) · 첫날은 택시 이동 추천'
+      },
+      {
+        id: 'stay2',
+        tag: '2차 숙소 · 1.1(금) ~ 1.3(일) · 2박',
+        name: 'Petit Grande Miyabi (쁘띠 그랑데 미야비)',
+        jpName: 'プチグランデ雅',
+        jpAddr: '〒130-0011 東京都墨田区石原1-2-10 プチグランデ雅',
+        station: '도에이 오에도선 료고쿠역(両国駅) 도보권',
+        taxiPhrase: 'すみません、この住所までお願いします。\n〒130-0011 東京都墨田区石原1-2-10\nプチグランデ雅（Petit Grande Miyabi）',
+        mapUrl: 'https://maps.app.goo.gl/NrbMK7HXXGNAovDo6?g_st=akt',
+        defaultMemo: '오에도선 료고쿠역에서 해리포터 스튜디오(도시마엔역) 무환승 직통 35분!'
+      },
+      {
+        id: 'stay3',
+        tag: '3차 숙소 · 1.3(일) ~ 1.7(목) · 4박',
+        name: '마고메 숙소 (기타마고메 2초메)',
+        jpName: '東京都大田区北馬込2丁目',
+        jpAddr: '東京都大田区北馬込2丁目 (35°35\'50.3"N 139°42\'37.3"E)',
+        station: '도에이 아사쿠사선 마고메역(馬込駅) 도보권',
+        taxiPhrase: 'すみません、大田区北馬込2丁目（馬込駅周辺）までお願いします。地図をお見せします。',
+        mapUrl: 'https://goo.gl/maps/Z1pDAfMKcBkbfiXT6?g_st=akt',
+        defaultMemo: '정확한 건물명·호실·체크인 안내가 오면 아래 메모에 적어두세요.'
+      }
+    ];
+
+    // =========================
+    // DATA: 10-DAY SCHEDULE
+    // =========================
+    const SCHEDULE = [
+      {
+        key: '12.29', day: '화요일', badge: '출발 전날',
+        title: '준비일 · 12.29 (화)',
+        subtitle: '짐을 싸고, 서류를 챙기고, 마음까지 가볍게 만드는 날이에요.',
+        items: [
+          {
+            time: '오전·오후',
+            title: '짐싸기 · 휠체어 최종 정비',
+            desc: '세 사람 짐을 나누어 싸고, 휠체어 브레이크·타이어·접힘 상태를 점검해요.',
+            tip: '자주 쓰는 약, 보조배터리, 충전기는 반드시 기내 가방에 따로 챙겨주세요.'
+          },
+          {
+            time: '서류 준비',
+            title: '비짓재팬웹 등록 & QR 캡처',
+            desc: '세 사람 모두 입국 심사·세관 신고를 미리 등록해 두면 하네다공항 통과가 훨씬 수월해요.',
+            tip: '공항 와이파이가 느릴 수 있으니 QR 화면을 미리 캡처해 사진첩에 저장하세요.'
+          },
+          {
+            time: '필수 확인',
+            title: '여행자보험 & 항공사 휠체어 서비스 확인',
+            desc: '세 사람 여행자보험 가입 여부와 12/30 출국편 및 1/7 여동생 단독 귀국편 휠체어 지원 신청(WCHR/WCHS)을 최종 확인해요.'
+          }
+        ]
+      },
+      {
+        key: '12.30', day: '수요일', badge: '출발일',
+        title: '도쿄 출발 · 12.30 (수)',
+        subtitle: '동대구역에서 세 사람이 만나 김해공항을 거쳐 하네다로 향해요.',
+        items: [
+          {
+            time: '집결',
+            title: '동대구역 집결 → 구포역 기차 이동',
+            desc: '룸비니에서 출발하는 여동생과 우리집에서 출발하는 언니·형부가 동대구역에서 만나 함께 구포역으로 이동해요.',
+            transit: {
+              badges: [{ cls: 'line-jr', text: '기차 이동' }],
+              route: '동대구역 → 구포역 → 김해공항',
+              tip: '구포역에서 김해공항까지는 짐과 휠체어를 고려해 택시 이동이 가장 편안해요.'
+            }
+          },
+          {
+            time: '출국',
+            title: '김해공항 → 도쿄 하네다공항',
+            desc: '수하물 위탁 및 휠체어 탑승 지원을 받아 편안하게 도쿄로 출발해요.'
+          },
+          {
+            time: '도착·이동',
+            title: '하네다공항 → 오모리마치 숙소 (1차)',
+            desc: 'Plaire Deuxq Omorimachi II로 바로 이동해 짐을 풀고 쉬어요.',
+            transit: {
+              badges: [{ cls: 'line-taxi', text: '택시 약 6km' }],
+              route: '하네다공항 택시 승강장 → プレール・ドゥーク大森町Ⅱ (약 15~20분)',
+              tip: '안내 탭의 1차 숙소 [택시 기사님께 보여주기] 버튼을 바로 활용하세요.'
+            },
+            mapUrl: 'https://maps.app.goo.gl/RVBJcEJvbs5yTmrR8?g_st=akt'
+          }
+        ]
+      },
+      {
+        key: '12.31', day: '목요일', badge: '연말 휴식',
+        title: '오모리마치 동네 산책 · 12.31 (목)',
+        subtitle: '무리하지 않고 천천히 동네를 구경하며 한 해를 마무리해요.',
+        items: [
+          {
+            time: '오전·낮',
+            title: '오모리마치 숙소 휴식 & 동네 맛집 탐방',
+            desc: '오모리마치역 주변 평지 상점가와 동네 카페·맛집을 천천히 둘러보며 여독을 풀어요.',
+            transit: {
+              badges: [{ cls: 'line-walk', text: '평지 도보' }],
+              route: '숙소 ↔ 오모리마치역 상점가 (도보 약 5분)',
+              tip: '연말(12/31)에는 개인 식당이 일찍 마감할 수 있어 저녁 식사는 조금 서두르는 게 좋아요.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Omorimachi+Station+Tokyo'
+          },
+          {
+            time: '밤 (선택)',
+            title: '도쿄타워 연말 카운트다운',
+            desc: '세 사람 컨디션과 추위를 보고 무리되지 않으면 다녀오고, 피곤하면 숙소에서 따뜻하게 새해를 맞아요.',
+            transit: {
+              badges: [{ cls: 'line-keikyu', text: '게이큐선' }, { cls: 'line-asakusa', text: '아사쿠사선 직통' }],
+              route: '오모리마치역 → (헤이와지마/시나가와 환승) → 다이몬역 → 도쿄타워 (약 35~40분)',
+              tip: '12/31 심야는 매우 춥고 인파가 많으니 무릎 담요와 핫팩을 꼭 챙기세요.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tokyo+Tower'
+          }
+        ]
+      },
+      {
+        key: '1.1', day: '금요일', badge: '숙소 이동',
+        title: '료고쿠 숙소 이동 & 해리포터 · 1.1 (금)',
+        subtitle: '오모리마치에서 2차 숙소(Petit Grande Miyabi)로 옮긴 뒤 즐기는 새해 첫날!',
+        items: [
+          {
+            time: '오전 이동',
+            title: '오모리마치 → 2차 숙소 (Petit Grande Miyabi) 짐 맡기기',
+            desc: '오모리마치 체크아웃 후 료고쿠역 인근 2차 숙소에 짐을 먼저 맡겨요.',
+            transit: {
+              badges: [{ cls: 'line-keikyu', text: '게이큐선' }, { cls: 'line-asakusa', text: '아사쿠사선' }, { cls: 'line-oedo', text: '오에도선' }],
+              route: '오모리마치역 → 다이몬역(지하 EV 환승) → 도에이 오에도선 → 료고쿠역 (약 45~50분)',
+              tip: '짐이 많아 지하철 환승이 부담스러우면 시나가와·다이몬 이후 구간만 택시로 끊어 타는 것도 좋아요.'
+            },
+            mapUrl: 'https://maps.app.goo.gl/NrbMK7HXXGNAovDo6?g_st=akt'
+          },
+          {
+            time: '오후 (택1)',
+            title: '워너 브라더스 해리포터 스튜디오 vs 료고쿠 여유 산책',
+            desc: '2차 숙소인 료고쿠역에서 도에이 오에도선을 타면 해리포터 스튜디오(도시마엔역)까지 환승 없이 한 번에 갑니다!',
+            transit: {
+              badges: [{ cls: 'line-oedo', text: '오에도선 무환승 직통' }],
+              route: '료고쿠역 → 도시마엔역(豊島園駅) 하차 → 도보 2분 (약 35분)',
+              tip: '해리포터 스튜디오는 실내 평지·엘리베이터가 완벽한 배리어프리 공간입니다. (100% 사전예약 필수)'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Warner+Bros.+Studio+Tour+Tokyo',
+            planB: '해리포터 예약이 없거나 쉬고 싶다면 료고쿠역 주변 에도 노렌(실내 맛집 거리)과 스미다 호쿠사이 미술관 주변을 여유롭게 산책하세요.'
+          }
+        ]
+      },
+      {
+        key: '1.2', day: '토요일', badge: '신정 주의',
+        title: '아사쿠사 · 갓파바시 · 몬자야키 · 1.2 (토)',
+        subtitle: '도쿄의 전통 정취와 쇼핑, 그리고 따끈한 몬자야키 저녁!',
+        items: [
+          {
+            time: '오전 (이른 방문 추천)',
+            title: '아사쿠사 · 카미나리몬 · 센소지',
+            desc: '숙소에서 가까운 아사쿠사로 이동해 카미나리몬과 센소지를 구경해요.',
+            transit: {
+              badges: [{ cls: 'line-taxi', text: '택시 추천 (약 7~10분)' }],
+              route: 'Petit Grande Miyabi → 카미나리몬(아사쿠사) 택시 약 2km',
+              tip: '료고쿠↔아사쿠사는 지하철 이용 시 구라마에역 지상 환승이 필요하므로, 3인 기준 짧은 택시가 훨씬 편하고 경제적입니다.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Senso-ji+Tokyo',
+            planB: '🎍 1/2은 새해 첫 참배(하츠모우데) 인파가 극심합니다. 본당 앞 인파가 너무 많으면 카미나리몬 사진만 남기고 도쿄 스카이트리 소라마치(실내 대형몰·배리어프리 완비)로 이동하세요.'
+          },
+          {
+            time: '오후',
+            title: '갓파바시 그릇거리 → 돈키호테 아사쿠사점',
+            desc: '아사쿠사 평지 길을 따라 갓파바시와 돈키호테에서 쇼핑을 즐겨요.',
+            transit: {
+              badges: [{ cls: 'line-walk', text: '평지 도보 10~15분' }],
+              route: '센소지 → 돈키호테 아사쿠사점 → 갓파바시 도구거리',
+              tip: '돈키호테 아사쿠사점은 엘리베이터가 있으나 오후엔 혼잡하므로 오전~낮 시간 방문이 수월합니다.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kappabashi+Dougu+Street',
+            planB: '🎍 갓파바시는 1/1~1/4 신정 휴무인 상점이 매우 많습니다. 문을 닫은 곳이 많다면 1/6(수)에 다시 들르거나, 아사쿠사 ROX·마루고토 닛폰·소라마치 실내 쇼핑으로 전환하세요.'
+          },
+          {
+            time: '저녁',
+            title: '아사쿠사 몬자야키 저녁 식사',
+            desc: '따끈한 철판 몬자야키로 하루를 마무리한 뒤 택시로 2차 숙소로 돌아와요.',
+            tip: '식당 입장 전 회화 탭의 “車椅子でも入れますか”로 좌석(테이블석 여부)을 먼저 확인하세요.'
+          }
+        ]
+      },
+      {
+        key: '1.3', day: '일요일', badge: '숙소 이동',
+        title: '마고메 숙소 이동 & 도쿄역 · 1.3 (일)',
+        subtitle: '마지막 4박을 보낼 마고메 숙소로 옮기고 도쿄역 핫플을 둘러봐요.',
+        items: [
+          {
+            time: '오전 이동',
+            title: '료고쿠(2차) → 마고메 숙소(3차) 이동 및 짐 보관',
+            desc: '다이몬역 지하 환승을 이용해 마고메역으로 이동한 뒤 짐을 맡겨요.',
+            transit: {
+              badges: [{ cls: 'line-oedo', text: '오에도선' }, { cls: 'line-asakusa', text: '아사쿠사선' }],
+              route: '료고쿠역(오에도선) → 다이몬역 지하 EV 환승 → 아사쿠사선(니시마고메행) → 마고메역 (약 40분)',
+              tip: '센가쿠지 종착 열차를 피하고 꼭 "니시마고메(西馬込)행"을 타면 마고메역까지 한 번에 갑니다.'
+            },
+            mapUrl: 'https://goo.gl/maps/Z1pDAfMKcBkbfiXT6?g_st=akt'
+          },
+          {
+            time: '오후',
+            title: '도쿄역 마루노우치 광장 · 에쉬레 · 캐릭터 스트리트 · 라면거리',
+            desc: '붉은 벽돌 도쿄역 광장에서 사진을 찍고, 에쉬레 버터 디저트와 도쿄역 이치방가이(캐릭터·라면거리)를 구경해요.',
+            transit: {
+              badges: [{ cls: 'line-asakusa', text: '아사쿠사선' }, { cls: 'line-jr', text: 'JR 야마노테선' }],
+              route: '① 마고메역 → 고탄다역 환승 → JR 도쿄역 (약 30분)\n② 마고메역 → 니혼바시역 직통 하차 → 도보 10분',
+              tip: '마루노우치 광장·에쉬레(마루노우치 브릭스퀘어)는 서쪽, 캐릭터·라면거리는 동쪽 야에스 지하에 있습니다. 역 내부 평지 통로로 연결됩니다.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Marunouchi+Plaza'
+          }
+        ]
+      },
+      {
+        key: '1.4', day: '월요일', badge: '야경 데이',
+        title: '롯폰기 · 츠지한 · 도쿄타워 야경 · 1.4 (월)',
+        subtitle: '맛있는 카이센동과 롯폰기에서 바라보는 반짝이는 도쿄타워 야경!',
+        items: [
+          {
+            time: '점심',
+            title: '츠지한 아크힐즈점 (카이센동)',
+            desc: '고소하고 진한 해산물 덮밥 츠지한에서 든든하게 점심을 먹어요.',
+            transit: {
+              badges: [{ cls: 'line-asakusa', text: '아사쿠사선' }, { cls: 'line-oedo', text: '오에도선' }, { cls: 'line-taxi', text: '짧은 택시 추천' }],
+              route: '마고메역 → 다이몬역 환승 → 오에도선 롯폰기역 (약 30분) → 아크힐즈',
+              tip: '롯폰기역에서 아크힐즈까지는 언덕 구간(도보 12~15분)이 있어 휠체어는 역에서 짧은 택시(기본요금 수준)를 추천해요.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tsujihan+ARK+Hills+Tokyo',
+            planB: '🎍 츠지한 아크힐즈점은 1/4까지 신정 휴무인 해가 있습니다. 휴무라면 롯폰기역 직결(엘리베이터 완비) "츠지한 도쿄 미드타운점"을 이용하세요!'
+          },
+          {
+            time: '오후·야경',
+            title: '롯폰기 힐즈 · 게야키자카 · 도쿄타워 야경',
+            desc: '롯폰기 힐즈와 모리 정원, 그리고 도쿄타워가 가장 예쁘게 보이는 포토스팟에서 야경을 감상해요.',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Tokyo'
+          }
+        ]
+      },
+      {
+        key: '1.5', day: '화요일', badge: '쇼핑 데이',
+        title: '긴자 쇼핑 투어 · 1.5 (화)',
+        subtitle: '환승 없이 한 번에 가는 긴자! 넓은 인도와 대형 매장으로 휠체어 쇼핑 최적지.',
+        items: [
+          {
+            time: '오전 출발',
+            title: '마고메 → 히가시긴자 무환승 직통 이동',
+            desc: '마고메 숙소에서 긴자까지는 도에이 아사쿠사선 한 번에 도착해 가장 편한 날이에요.',
+            transit: {
+              badges: [{ cls: 'line-asakusa', text: '아사쿠사선 무환승 직통' }],
+              route: '마고메역 → 히가시긴자역(東銀座駅) 하차 (약 20~25분)',
+              tip: '히가시긴자역 가부키자(歌舞伎座) 방면 엘리베이터로 올라오면 긴자식스까지 평지로 바로 이어집니다.'
+            }
+          },
+          {
+            time: '종일 투어',
+            title: '긴자식스 · 이토야 · 몽벨 · 무인양품 · 유니클로',
+            desc: '긴자식스(옥상정원·츠타야), 이토야 문구점, 몽벨, 세계 최대 무인양품 긴자점, 유니클로 플래그십을 여유롭게 돌아봐요.',
+            tip: '5곳 모두 평지 도보 5~10분권에 모여 있고 대형 엘리베이터와 다목적 화장실이 잘 갖춰져 있습니다. (여권 지참 시 면세 가능)',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=GINZA+SIX+Tokyo'
+          }
+        ]
+      },
+      {
+        key: '1.6', day: '수요일', badge: '여유·보충',
+        title: '도쿄 마지막 완전체 하루 · 1.6 (수)',
+        subtitle: '내일 여동생 귀국 전, 못 가본 곳을 채우고 기념품을 정리하는 여유로운 날.',
+        items: [
+          {
+            time: '오전·오후',
+            title: '자유 재방문 & 기념품 쇼핑 보충',
+            desc: '1/2에 신정 휴무로 못 들른 갓파바시 상점이나, 아쉬웠던 긴자·도쿄역·시부야/오모테산도 중 컨디션에 맞춰 한 곳을 다녀와요.',
+            transit: {
+              badges: [{ cls: 'line-asakusa', text: '아사쿠사선 직통권' }],
+              route: '마고메역 출발 → 신바시·히가시긴자·니혼바시·아사쿠사 모두 환승 없음',
+              tip: '내일 오전 9시 출발에 대비해 오후 일찍 숙소로 돌아와 짐을 정리하는 편이 좋아요.'
+            }
+          },
+          {
+            time: '저녁',
+            title: '세 사람 마지막 만찬 & 귀국 짐 패킹',
+            desc: '효은님 기내 가방에 여권·탑승권·비상 연락 카드·상비약을 따로 챙기고, 내일 아침 이동 동선을 함께 점검해요.'
+          }
+        ]
+      },
+      {
+        key: '1.7', day: '목요일', badge: '단독 귀국',
+        title: '나리타공항 배웅 & 무사 귀국 · 1.7 (목)',
+        subtitle: '오전 9시 마고메 출발! 체크인부터 휠체어 인계, 이륙 확인까지 꼼꼼하게 챙겨요.',
+        items: [
+          {
+            time: '09:00 출발',
+            title: '마고메 숙소 → 나리타공항 이동',
+            desc: '출근 시간대 혼잡을 피해 여유 있게 공항으로 이동해요.',
+            transit: {
+              badges: [{ cls: 'line-asakusa', text: '아사쿠사선' }, { cls: 'line-keisei', text: '액세스특급 / 스카이라이너' }],
+              route: '① 마고메역 → 센가쿠지역(같은 홈 평면환승) → 나리타 액세스특급 (약 1시간 40분)\n② 마고메 → 고탄다(JR) → 닛포리 → 게이세이 스카이라이너 전석 지정석 (약 1시간 20분)',
+              tip: '앉아서 편하게 이동하려면 전 좌석 지정석인 ② 스카이라이너(닛포리 환승)를 추천합니다.'
+            },
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Narita+International+Airport'
+          },
+          {
+            time: '공항 수속',
+            title: '체크인 · 항공사 휠체어 직원 인계 · 언니 공항 대기',
+            desc: '카운터에서 항공사 휠체어 지원 직원에게 효은님을 안전하게 인계하고, 언니는 혹시 모를 상황에 대비해 비행기 이륙 때까지 공항에서 대기해요.',
+            tip: '안내 탭의 [1/7 여동생 단독 귀국 전용 카드]에 항공편과 대구공항 엄마 연락처를 꼭 저장해 두세요.'
+          },
+          {
+            time: '대구 도착',
+            title: '대구공항 무사 도착 · 엄마 마중!',
+            desc: '대구공항 도착장에서 기다리는 엄마와 반갑게 만나며 8박 9일 여행 완주!'
+          }
+        ]
+      }
+    ];
+
+    // =========================
+    // DATA: PHRASEBOOK
+    // =========================
+    const STATIONS = [
+      { jp: '大門', ko: '다이몬' },
+      { jp: '両国', ko: '료고쿠' },
+      { jp: '浅草', ko: '아사쿠사' },
+      { jp: '馬込', ko: '마고메' },
+      { jp: '東銀座', ko: '히가시긴자' },
+      { jp: '六本木', ko: '롯폰기' },
+      { jp: '豊島園', ko: '도시마엔' },
+      { jp: '成田空港', ko: '나리타공항' }
+    ];
+
+    const PHRASES = [
+      {
+        cat: '휠체어·도움',
+        ko: 'OO역까지 가는데 승하차 발판(슬로프) 부탁드립니다.',
+        jp: '○○駅まで行きたいです。スロープをお願いします。',
+        pron: 'OO에키마데 이키타이데스. 스로-푸오 오네가이시마스.',
+        hasStationPicker: true
+      },
+      {
+        cat: '휠체어·도움',
+        ko: '가장 가까운 엘리베이터는 어디인가요?',
+        jp: '一番近いエレベーターはどこですか？',
+        pron: '이치방 치카이 에레베-타-와 도코데스카?'
+      },
+      {
+        cat: '휠체어·도움',
+        ko: '휠체어가 들어갈 수 있는 화장실이 있나요?',
+        jp: '車椅子で入れるトイレはありますか？',
+        pron: '쿠루마이스데 하이레루 토이레와 아리마스카?'
+      },
+      {
+        cat: '휠체어·도움',
+        ko: '휠체어로도 들어갈 수 있나요? (단차 확인)',
+        jp: '車椅子でも入れますか？',
+        pron: '쿠루마이스데모 하이레마스카?'
+      },
+      {
+        cat: '교통·택시',
+        ko: '트렁크에 접이식 휠체어를 실을 수 있나요?',
+        jp: 'トランクに折りたたみ車椅子を乗せられますか？',
+        pron: '토란쿠니 오리타타미 쿠루마이스오 노세라레마스카?'
+      },
+      {
+        cat: '교통·택시',
+        ko: '이 주소로 가 주세요.',
+        jp: 'この住所までお願いします。',
+        pron: '코노 쥬-쇼마데 오네가이시마스.'
+      },
+      {
+        cat: '교통·택시',
+        ko: '여기서 세워 주세요. 감사합니다.',
+        jp: 'ここで止めてください。ありがとうございます。',
+        pron: '코코데 토메테 쿠다사이. 아리가토- 고자이마스.'
+      },
+      {
+        cat: '식당·주문',
+        ko: '실례합니다 / 저기요',
+        jp: 'すみません',
+        pron: '스미마셍'
+      },
+      {
+        cat: '식당·주문',
+        ko: '3명입니다. 테이블 좌석으로 부탁드려요.',
+        jp: '三人です。テーブル席をお願いします。',
+        pron: '산닌데스. 테-부루세키오 오네가이시마스.'
+      },
+      {
+        cat: '식당·주문',
+        ko: '메뉴판 주세요.',
+        jp: 'メニューをください。',
+        pron: '메뉴-오 쿠다사이.'
+      },
+      {
+        cat: '식당·주문',
+        ko: '계산해 주세요. (카드 가능한가요?)',
+        jp: 'お会計をお願いします。カードは使えますか？',
+        pron: '오카이케-오 오네가이시마스. 카-도와 츠카에마스카?'
+      },
+      {
+        cat: '쇼핑·긴급',
+        ko: '면세(Tax-Free) 가능한가요?',
+        jp: '免税はできますか？',
+        pron: '멘제-와 데키마스카?'
+      },
+      {
+        cat: '쇼핑·긴급',
+        ko: '도와주세요! 몸이 안 좋습니다.',
+        jp: '助けてください！体調が悪いです。',
+        pron: '타스케테 쿠다사이! 타이쵸-가 와루이데스.'
+      },
+      {
+        cat: '쇼핑·긴급',
+        ko: '한국어를 할 수 있는 분이 계신가요?',
+        jp: '韓国語が話せる方はいますか？',
+        pron: '칸코쿠고가 하나세루 카타와 이마스카?'
+      }
+    ];
+
+    // =========================
+    // DATA: CHECKLIST
+    // =========================
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', group: '서류 · 돈 · 통신', label: '여권 3명분', sub: '유효기간 6개월 이상 및 훼손 여부 확인' },
+      { id: 'c2', group: '서류 · 돈 · 통신', label: '비짓재팬웹 등록 · QR 캡처', sub: '입국 심사 + 세관 신고 3명분 캡처' },
+      { id: 'c3', group: '서류 · 돈 · 통신', label: '여행자보험 가입 확인', sub: '3명분 증권 PDF 저장' },
+      { id: 'c4', group: '서류 · 돈 · 통신', label: '교통카드(Suica/PASMO) & 트래블카드', sub: '애플페이/실물카드 잔액 및 해외결제 활성화' },
+      { id: 'c5', group: '서류 · 돈 · 통신', label: '소액 엔화 현금 & 동전지갑', sub: '신사·소규모 식당·택시 대비' },
+      { id: 'c6', group: '서류 · 돈 · 통신', label: 'eSIM / 로밍 개통 확인', sub: '세 사람 모두 연락 가능 상태 확인' },
+      { id: 'c7', group: '서류 · 돈 · 통신', label: '1/1 해리포터 스튜디오 예약 QR', sub: '방문 확정 시 입장 시간·QR 캡처' },
+
+      { id: 'c8', group: '휠체어 · 1/7 단독 귀국 필수', label: '항공사 휠체어 지원 사전신청 확인', sub: '12/30 출국편 + 1/7 여동생 단독 귀국편(WCHR/WCHS)' },
+      { id: 'c9', group: '휠체어 · 1/7 단독 귀국 필수', label: '휠체어 크기·무게 스펙 메모', sub: '접었을 때 규격(전동 부품 시 배터리 스펙 포함)' },
+      { id: 'c10', group: '휠체어 · 1/7 단독 귀국 필수', label: '휠체어용 무릎 담요 & 레인커버', sub: '겨울 야외 이동 및 야경 관람 시 보온 필수' },
+      { id: 'c11', group: '휠체어 · 1/7 단독 귀국 필수', label: '휠체어 간단 정비 도구', sub: '육각렌치 등 비상 정비 키트 (위탁 수하물)' },
+      { id: 'c12', group: '휠체어 · 1/7 단독 귀국 필수', label: '효은님 한·일·영 비상 연락 카드', sub: '여권지갑/목걸이 보관 (항공편·언니·대구 엄마 연락처)' },
+
+      { id: 'c13', group: '겨울 도쿄 · 기내 준비물', label: '110V 어댑터(돼지코) & 멀티탭', sub: '3명 스마트폰·보조배터리 동시 충전용' },
+      { id: 'c14', group: '겨울 도쿄 · 기내 준비물', label: '보조배터리 (기내 반입 필수)', sub: '위탁 수하물 금지 · 용량 표기 확인' },
+      { id: 'c15', group: '겨울 도쿄 · 기내 준비물', label: '자주 쓰는 약 & 상비약 (기내 가방)', sub: '처방약은 영문 처방전 함께 지참 권장' },
+      { id: 'c16', group: '겨울 도쿄 · 기내 준비물', label: '핫팩 · 장갑 · 목도리 · 모자', sub: '연말 도쿄 바닷바람·야경 추위 대비' },
+      { id: 'c17', group: '겨울 도쿄 · 기내 준비물', label: '보습제 · 립밤 · 안경/렌즈 용품', sub: '겨울 도쿄와 호텔 난방은 매우 건조함' },
+      { id: 'c18', group: '겨울 도쿄 · 기내 준비물', label: '접이식 장바구니 & 지퍼백', sub: '돈키호테·긴자 쇼핑 및 간식 보관용' }
+    ];
+
+    // =========================
+    // STATE & STORAGE
+    // =========================
+    const STORAGE_KEY = 'tokyo_trip_hyoeun_2026_v3';
+    let appState = loadState();
+    let activeDay = '12.29';
+    let activePhraseCat = '전체';
+    let modalFontPx = 28;
+    let currentModalTemplate = '';
+    let currentModalSpeak = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { checked: {}, customChecks: [], stayMemos: {}, soloReturn: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+    }
+
+    // =========================
+    // D-DAY CALCULATION
+    // =========================
+    function updateDDay() {
+      const badge = document.getElementById('ddayBadge');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const start = new Date(2026, 11, 30); // Dec 30, 2026
+      const end = new Date(2027, 0, 7);     // Jan 7, 2027
+      const diff = Math.round((start - today) / 86400000);
+
+      if (diff > 0) {
+        badge.textContent = `출발 D-${diff}`;
+      } else if (today <= end) {
+        const dayNum = Math.round((today - start) / 86400000) + 1;
+        badge.textContent = `여행 ${dayNum}일차 ✨`;
+      } else {
+        badge.textContent = '도쿄여행 완료 🎉';
+      }
+    }
+
+    // =========================
+    // TAB NAVIGATION
+    // =========================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goToDay(dayKey) {
+      activeDay = dayKey;
+      renderSchedule();
+      switchTab('schedule');
+    }
+
+    // =========================
+    // SCHEDULE RENDERER
+    // =========================
+    function renderSchedule() {
+      const grid = document.getElementById('dateGrid');
+      grid.innerHTML = SCHEDULE.map(d => `
+        <button class="date-btn ${d.key === activeDay ? 'active' : ''}" onclick="selectDay('${d.key}')">
+          <span class="d-num">${d.key}</span>
+          <span class="d-day">${d.day.slice(0, 1)}</span>
+        </button>
+      `).join('');
+
+      const day = SCHEDULE.find(d => d.key === activeDay) || SCHEDULE[0];
+      const container = document.getElementById('dayContent');
+
+      const itemsHtml = day.items.map(item => {
+        let transitHtml = '';
+        if (item.transit) {
+          const badges = item.transit.badges.map(b => `<span class="line-badge ${b.cls}">${b.text}</span>`).join('');
+          transitHtml = `
+            <div class="transit-box">
+              <div class="line-badges">${badges}</div>
+              <div class="transit-route">${item.transit.route.replace(/\n/g, '<br/>')}</div>
+              <div class="transit-tip">♿ ${item.transit.tip}</div>
+            </div>
+          `;
+        }
+
+        const tipHtml = item.tip ? `<div class="tip-pill"><strong>💡 팁</strong> · ${item.tip}</div>` : '';
+        const planBHtml = item.planB ? `
+          <details class="plan-b">
+            <summary><span>📌 플랜 B / 신정 주의사항 보기</span><span>▾</span></summary>
+            <p>${item.planB}</p>
+          </details>
+        ` : '';
+        const mapHtml = item.mapUrl ? `
+          <div class="card-actions">
+            <a class="btn-sm" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 구글 지도 열기</a>
+          </div>
+        ` : '';
+
+        return `
+          <article class="timeline-item">
+            <div class="tl-top">
+              <span class="tl-time">${item.time}</span>
+            </div>
+            <h3 class="tl-title">${item.title}</h3>
+            <p class="tl-desc">${item.desc}</p>
+            ${transitHtml}
+            ${tipHtml}
+            ${planBHtml}
+            ${mapHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="day-head">
+          <div>
+            <h2>${day.title}</h2>
+            <p>${day.subtitle}</p>
+          </div>
+          <span class="day-badge">${day.badge}</span>
+        </div>
+        ${itemsHtml}
+      `;
+    }
+
+    function selectDay(key) {
+      activeDay = key;
+      renderSchedule();
+    }
+
+    // =========================
+    // PHRASEBOOK RENDERER
+    // =========================
+    function renderPhrases() {
+      const cats = ['전체', '휠체어·도움', '교통·택시', '식당·주문', '쇼핑·긴급'];
+      document.getElementById('phraseFilters').innerHTML = cats.map(c => `
+        <button class="chip-btn ${c === activePhraseCat ? 'active' : ''}" onclick="setPhraseCat('${c}')">${c}</button>
+      `).join('');
+
+      const list = activePhraseCat === '전체' ? PHRASES : PHRASES.filter(p => p.cat === activePhraseCat);
+      document.getElementById('phraseList').innerHTML = list.map((p, idx) => `
+        <div class="phrase-card">
+          <div class="phrase-ko">${p.ko}</div>
+          <div class="phrase-jp">${p.jp}</div>
+          <div class="phrase-pron">${p.pron}</div>
+          <div class="phrase-btns">
+            <button class="btn-sm coral" style="flex:1;" onclick='openPhraseModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>👀 크게 보여주기</button>
+            <button class="btn-sm" onclick='speakJapanese(${JSON.stringify(p.jp.replace("○○", "大門")).replace(/'/g, "&#39;")})'>🔊 듣기</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setPhraseCat(cat) {
+      activePhraseCat = cat;
+      renderPhrases();
+    }
+
+    // =========================
+    // CHECKLIST RENDERER
+    // =========================
+    function getAllChecklistItems() {
+      return [...DEFAULT_CHECKLIST, ...(appState.customChecks || [])];
+    }
+
+    function renderChecklist() {
+      const all = getAllChecklistItems();
+      const doneCount = all.filter(item => appState.checked[item.id]).length;
+      const pct = all.length ? Math.round((doneCount / all.length) * 100) : 0;
+
+      document.getElementById('prepCountText').textContent = `${doneCount} / ${all.length}`;
+      document.getElementById('prepProgressBar').style.width = `${pct}%`;
+      document.getElementById('homePrepCount').textContent = `${doneCount} / ${all.length} (${pct}%)`;
+      document.getElementById('homePrepBar').style.width = `${pct}%`;
+
+      const groups = {};
+      all.forEach(item => {
+        const g = item.group || '직접 추가한 준비물';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(item);
+      });
+
+      const html = Object.entries(groups).map(([groupName, items]) => `
+        <div class="check-group-title">${groupName}</div>
+        ${items.map(item => {
+          const isDone = !!appState.checked[item.id];
+          const delBtn = item.custom ? `<button class="btn-sm" style="padding:4px 8px; margin-left:auto; font-size:11px;" onclick="event.stopPropagation(); deleteCustomCheck('${item.id}')">삭제</button>` : '';
+          return `
+            <div class="check-item ${isDone ? 'done' : ''}" onclick="toggleCheck('${item.id}')">
+              <div class="check-box">${isDone ? '✓' : ''}</div>
+              <div style="flex:1;">
+                <div class="check-label">${item.label}</div>
+                ${item.sub ? `<div class="check-sub">${item.sub}</div>` : ''}
+              </div>
+              ${delBtn}
+            </div>
+          `;
+        }).join('')}
+      `).join('');
+
+      document.getElementById('checklistContainer').innerHTML = html;
+    }
+
+    function toggleCheck(id) {
+      appState.checked[id] = !appState.checked[id];
+      saveState();
+      renderChecklist();
+    }
+
+    function deleteCustomCheck(id) {
+      appState.customChecks = (appState.customChecks || []).filter(i => i.id !== id);
+      delete appState.checked[id];
+      saveState();
+      renderChecklist();
+      showToast('항목이 삭제되었습니다.');
+    }
+
+    document.getElementById('addCheckForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('newCheckInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appState.customChecks = appState.customChecks || [];
+      appState.customChecks.push({
+        id: 'custom_' + Date.now(),
+        group: '직접 추가한 준비물',
+        label: val,
+        sub: '',
+        custom: true
+      });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      showToast('준비물이 추가되었습니다.');
+    });
+
+    // =========================
+    // INFO TAB: STAYS & SOLO RETURN
+    // =========================
+    function renderStays() {
+      const container = document.getElementById('staysContainer');
+      container.innerHTML = STAYS.map(stay => {
+        const memo = (appState.stayMemos && appState.stayMemos[stay.id] !== undefined)
+          ? appState.stayMemos[stay.id]
+          : stay.defaultMemo;
+        return `
+          <div class="card">
+            <span class="stay-tag">${stay.tag}</span>
+            <div class="card-title" style="margin-bottom:4px;">${stay.name}</div>
+            <div style="font-size:12.5px; color:var(--teal); font-weight:700;">🚇 ${stay.station}</div>
+            <div class="jp-addr-box">${stay.jpAddr}<br/><span style="font-size:12px; color:var(--muted); font-weight:600;">${stay.jpName}</span></div>
+            <label class="field-label">체크인 · 호실 · 비밀번호 메모</label>
+            <input class="input-field" value="${memo.replace(/"/g, '&quot;')}" onchange="saveStayMemo('${stay.id}', this.value)" placeholder="호실 번호, 체크인 시간 등 메모" />
+            <div class="card-actions">
+              <button class="btn-sm primary" onclick="openTaxiModal('${stay.id}')">🚕 택시 기사님께 보여주기</button>
+              <a class="btn-sm" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 구글 지도</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveStayMemo(id, val) {
+      appState.stayMemos = appState.stayMemos || {};
+      appState.stayMemos[id] = val;
+      saveState();
+      showToast('숙소 메모가 저장되었습니다.');
+    }
+
+    function loadSoloReturnInputs() {
+      const sr = appState.soloReturn || {};
+      document.getElementById('sr_flight').value = sr.flight || '';
+      document.getElementById('sr_terminal').value = sr.terminal || '';
+      document.getElementById('sr_wheelchair').value = sr.wheelchair || '';
+      document.getElementById('sr_guardian').value = sr.guardian || '';
+      document.getElementById('sr_mom').value = sr.mom || '';
+    }
+
+    function saveSoloReturn() {
+      appState.soloReturn = {
+        flight: document.getElementById('sr_flight').value.trim(),
+        terminal: document.getElementById('sr_terminal').value.trim(),
+        wheelchair: document.getElementById('sr_wheelchair').value.trim(),
+        guardian: document.getElementById('sr_guardian').value.trim(),
+        mom: document.getElementById('sr_mom').value.trim()
+      };
+      saveState();
+      showToast('1/7 단독 귀국 정보가 저장되었습니다.');
+    }
+
+    // =========================
+    // SHOW MODAL & SPEECH
+    // =========================
+    function calcAutoFontSize(text) {
+      const len = text.length;
+      if (len <= 10) return 36;
+      if (len <= 20) return 28;
+      if (len <= 36) return 23;
+      return 19;
+    }
+
+    function applyModalFont() {
+      const el = document.getElementById('modalJpText');
+      el.style.fontSize = `${modalFontPx}px`;
+    }
+
+    function adjustModalSize(delta) {
+      modalFontPx = Math.max(16, Math.min(46, modalFontPx + delta));
+      applyModalFont();
+    }
+
+    function openPhraseModal(phrase) {
+      document.getElementById('modalTag').textContent = '일본어 회화 보여주기';
+      document.getElementById('modalExtraText').style.display = 'none';
+      document.getElementById('modalSpeakBtn').style.display = 'block';
+
+      const chipsEl = document.getElementById('stationChips');
+      if (phrase.hasStationPicker) {
+        currentModalTemplate = phrase.jp;
+        chipsEl.style.display = 'flex';
+        renderStationChips('大門');
+        setModalStation('大門', '다이몬');
+      } else {
+        chipsEl.style.display = 'none';
+        currentModalSpeak = phrase.jp;
+        document.getElementById('modalJpText').textContent = phrase.jp;
+        document.getElementById('modalSubText').textContent = `${phrase.ko} (${phrase.pron})`;
+        modalFontPx = calcAutoFontSize(phrase.jp);
+        applyModalFont();
+      }
+      document.getElementById('showModal').classList.add('open');
+    }
+
+    function renderStationChips(selectedJp) {
+      document.getElementById('stationChips').innerHTML = STATIONS.map(s => `
+        <button class="station-chip ${s.jp === selectedJp ? 'active' : ''}" onclick="setModalStation('${s.jp}', '${s.ko}')">${s.ko}</button>
+      `).join('');
+    }
+
+    function setModalStation(jpName, koName) {
+      renderStationChips(jpName);
+      const replaced = currentModalTemplate.replace('○○', jpName);
+      currentModalSpeak = replaced;
+      document.getElementById('modalJpText').textContent = replaced;
+      document.getElementById('modalSubText').textContent = `${koName}역까지 가는데 승하차 발판(슬로프) 부탁드립니다.`;
+      modalFontPx = calcAutoFontSize(replaced);
+      applyModalFont();
+    }
+
+    function openTaxiModal(stayId) {
+      const stay = STAYS.find(s => s.id === stayId);
+      if (!stay) return;
+      document.getElementById('modalTag').textContent = '🚕 택시 기사님 보여주기';
+      document.getElementById('stationChips').style.display = 'none';
+      document.getElementById('modalSpeakBtn').style.display = 'block';
+
+      currentModalSpeak = stay.taxiPhrase.replace(/\n/g, ' ');
+      document.getElementById('modalJpText').textContent = stay.jpAddr;
+      document.getElementById('modalSubText').textContent = `${stay.jpName} までお願いします。`;
+
+      const extra = document.getElementById('modalExtraText');
+      extra.style.display = 'block';
+      extra.textContent = `숙소명: ${stay.name}\n가까운 역: ${stay.station}\n기사님 안내: この住所までお願いします。(이 주소로 가 주세요)`;
+
+      modalFontPx = 22;
+      applyModalFont();
+      document.getElementById('showModal').classList.add('open');
+    }
+
+    function openSoloEmergencyCard() {
+      saveSoloReturn();
+      const sr = appState.soloReturn || {};
+      document.getElementById('modalTag').textContent = '🪪 한·일·영 비상 연락 카드';
+      document.getElementById('stationChips').style.display = 'none';
+      document.getElementById('modalSpeakBtn').style.display = 'block';
+
+      const jpHelp = '車椅子を利用しています。搭乗ゲートまで案内をお願いします。';
+      currentModalSpeak = jpHelp;
+      document.getElementById('modalJpText').textContent = jpHelp;
+      document.getElementById('modalSubText').textContent = 'I use a wheelchair. Please assist me to my boarding gate.';
+
+      const extra = document.getElementById('modalExtraText');
+      extra.style.display = 'block';
+      extra.textContent =
+        `✈️ 항공편(Flight): ${sr.flight || '(미입력)'}\n` +
+        `🏢 터미널(Terminal): ${sr.terminal || '(미입력)'}\n` +
+        `♿ 휠체어 지원(SSR): ${sr.wheelchair || 'WCHR/WCHS 신청 확인'}\n` +
+        `📞 보호자(언니/형부): ${sr.guardian || '(미입력)'}\n` +
+        `🏠 대구공항 마중(엄마): ${sr.mom || '(미입력)'}`;
+
+      modalFontPx = 20;
+      applyModalFont();
+      document.getElementById('showModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('showModal').classList.remove('open');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'showModal') closeModal();
+    }
+
+    function speakJapanese(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakModalText() {
+      if (currentModalSpeak) speakJapanese(currentModalSpeak);
+    }
+
+    // =========================
+    // INIT
+    // =========================
+    updateDDay();
+    renderSchedule();
+    renderPhrases();
+    renderChecklist();
+    renderStays();
+    loadSoloReturnInputs();
+  </script>
+</body>
+</html>
