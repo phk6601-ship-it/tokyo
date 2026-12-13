@@ -1050,6 +1050,107 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Schedule Edit Mode */
+    .sched-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sched-toolbar .st-left {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .sched-toolbar .st-left b { color: var(--coral); }
+    .edit-toggle {
+      border: 1.5px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .edit-toggle.on { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .edit-panel {
+      background: #FFF8F5;
+      border: 1.5px dashed #F2B8A6;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #6B4A3F;
+      line-height: 1.5;
+    }
+    .edit-panel .card-actions { margin-top: 8px; }
+    .item-edit-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .item-edit-bar .btn-sm { padding: 7px 10px; }
+    .item-edit-bar .grow { flex: 1; }
+    .add-item-btn {
+      width: 100%;
+      border: 1.5px dashed var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+    .day-edit-btn {
+      border: none;
+      background: #EEF2FF;
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 6px;
+      font-family: inherit;
+    }
+    .edit-sheet .field-label { margin-top: 11px; }
+    .edit-sheet textarea.input-field { min-height: 64px; resize: vertical; line-height: 1.45; }
+    .edit-sheet .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .edit-sheet h3 { margin: 0; font-size: 17px; color: var(--navy); font-weight: 900; }
+    .edit-sheet .sheet-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      position: sticky;
+      bottom: -20px;
+      background: #fff;
+      padding: 10px 0 4px;
+    }
+    .edit-sheet .sheet-actions .btn-sm { flex: 1; padding: 12px; font-size: 14px; }
+    .btn-sm.danger { background: #FDECEC; border-color: #F5C2C2; color: #C0392B; }
+    .btn-sm.danger.armed { background: #C0392B; border-color: #C0392B; color: #fff; }
+    .btn-sm:disabled { opacity: 0.35; cursor: default; }
+    .shared-banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .shared-banner .card-actions .btn-sm { border-color: #fff; }
   </style>
 </head>
 <body>
@@ -1185,9 +1286,9 @@
       <div class="alert-banner">
         <div class="alert-banner-title">🎍 연말연시(오쇼가츠) 일정 체크 포인트</div>
         <ul>
-          <li><strong>1/1 해리포터 스튜디오:</strong> 두 번째 숙소(료고쿠역)에서 오에도선 무환승 직통(35분), 100% 사전예약 필수.</li>
+          <li><strong>1/1 해리포터 스튜디오:</strong> 료고쿠역에서 오에도선 <strong>「光が丘(히카리가오카)행」</strong>을 타면 다이몬·롯폰기를 돌아 도시마엔까지 환승 없이 약 50~55분 (이이다바시 방면은 도초마에 환승, 약 45분). 겨울 이벤트 기간이라 <strong>지금 바로 예약</strong>하세요.</li>
           <li><strong>1/2 갓파바시·센소지:</strong> 1/1~1/3 신정 휴무 상점·참배 인파 주의 (플랜 B: 도쿄 소라마치 실내 투어).</li>
-          <li><strong>1/4 츠지한 아크힐즈:</strong> 신정 휴무 시 롯폰기 <strong>도쿄 미드타운점</strong>으로 대체.</li>
+          <li><strong>1/4 츠지한 아크힐즈:</strong> 신정 휴무 시 롯폰기 <strong>도쿄 미드타운점</strong>으로 대체. 게야키자카 일루미네이션은 12/25에 끝나므로 야경은 실내 전망대로.</li>
         </ul>
       </div>
 
@@ -1227,6 +1328,12 @@
 
     <!-- TAB 2: SCHEDULE -->
     <main id="tab-schedule" class="tab-view">
+      <div id="sharedBanner"></div>
+      <div class="sched-toolbar">
+        <div class="st-left" id="schedStatus">날짜를 누르면 그날 일정이 보여요.</div>
+        <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()">✏️ 일정 수정</button>
+      </div>
+      <div id="editPanel"></div>
       <div class="date-grid" id="dateGrid"></div>
       <div id="dayContent"></div>
     </main>
@@ -1315,8 +1422,9 @@
         <ul style="margin:0; padding-left:18px; font-size:13px; color:#394152; line-height:1.6;">
           <li>개찰구 역무원에게 목적지 역을 말하면 <strong>승하차 발판(슬로프)</strong>을 설치하고 하차역에도 미리 연락해 줍니다.</li>
           <li>식당 입장 전 <strong>“車椅子でも入れますか”</strong> 한마디로 단차와 좌석 여부를 바로 확인할 수 있습니다.</li>
+          <li>오에도선은 6자 모양 노선이라 <strong>도시마엔(해리포터) 방면은 「光が丘」행</strong>인지 꼭 확인하세요.</li>
           <li>아사쿠사선↔오에도선 <strong>구라마에역은 지상 환승</strong>이라 비추천하며, <strong>다이몬역 지하 엘리베이터 환승</strong>이나 짧은 택시가 훨씬 편합니다.</li>
-          <li>숙소 이동일(1/1, 1/3)은 짐을 먼저 숙소에 맡긴 뒤 가볍게 움직이세요.</li>
+          <li>숙소 이동일(1/1, 1/3)은 짐을 먼저 숙소에 맡긴 뒤 가볍게 움직이세요. 프런트 없는 숙소는 짐 보관이 안 될 수 있으니 호스트에게 미리 확인하고, 안 되면 역 코인로커를 이용하세요.</li>
         </ul>
       </div>
 
@@ -1392,6 +1500,11 @@
     </div>
   </div>
 
+  <!-- Schedule Edit Sheet -->
+  <div class="modal-backdrop" id="editModal" onclick="if(event.target.id==='editModal') closeEditor()">
+    <div class="modal-sheet edit-sheet" id="editBody"></div>
+  </div>
+
   <div class="toast" id="toast">저장되었습니다.</div>
 
   <script>
@@ -1419,7 +1532,7 @@
         station: '도에이 오에도선 료고쿠역(両国駅) 도보권',
         taxiPhrase: 'すみません、この住所までお願いします。\n〒130-0011 東京都墨田区石原1-2-10\nプチグランデ雅（Petit Grande Miyabi）',
         mapUrl: 'https://maps.app.goo.gl/NrbMK7HXXGNAovDo6?g_st=akt',
-        defaultMemo: '오에도선 료고쿠역에서 해리포터 스튜디오(도시마엔역) 무환승 직통 35분!'
+        defaultMemo: '해리포터(도시마엔역): 오에도선 「光が丘행」 무환승 약 50~55분 / 도초마에 환승 약 45분'
       },
       {
         id: 'stay3',
@@ -1459,6 +1572,12 @@
             time: '필수 확인',
             title: '여행자보험 & 항공사 휠체어 서비스 확인',
             desc: '세 사람 여행자보험 가입 여부와 12/30 출국편 및 1/7 여동생 단독 귀국편 휠체어 지원 신청(WCHR/WCHS)을 최종 확인해요.'
+          },
+          {
+            time: '숙소 확인',
+            title: '숙소 3곳 배리어프리 · 짐 보관 문의',
+            desc: '엘리베이터 유무, 현관·욕실 턱, 그리고 체크인 전에 짐을 맡아 주는지(1/1, 1/3 이동일) 호스트에게 미리 물어봐요.',
+            tip: '프런트 없는 숙소는 짐 보관이 안 되는 경우가 많아요. 안 되면 역 코인로커나 짐 보관 앱(ecbo cloak 등)을 이용하세요.'
           }
         ]
       },
@@ -1474,7 +1593,7 @@
             transit: {
               badges: [{ cls: 'line-jr', text: '기차 이동' }],
               route: '동대구역 → 구포역 → 김해공항',
-              tip: '구포역에서 김해공항까지는 짐과 휠체어를 고려해 택시 이동이 가장 편안해요.'
+              tip: '코레일 휠체어석은 따로 예매해야 해요(앱·역 창구). 구포역에서 김해공항까지는 짐과 휠체어를 고려해 택시 이동이 가장 편안해요.'
             }
           },
           {
@@ -1518,7 +1637,7 @@
             transit: {
               badges: [{ cls: 'line-keikyu', text: '게이큐선' }, { cls: 'line-asakusa', text: '아사쿠사선 직통' }],
               route: '오모리마치역 → (헤이와지마/시나가와 환승) → 다이몬역 → 도쿄타워 (약 35~40분)',
-              tip: '12/31 심야는 매우 춥고 인파가 많으니 무릎 담요와 핫팩을 꼭 챙기세요.'
+              tip: '12/31 심야는 매우 춥고 인파가 많으니 무릎 담요와 핫팩을 꼭 챙기세요. 자정 이후 오모리마치로 돌아오는 막차·심야 운행 여부를 미리 확인하고, 없으면 택시로 귀가해요.'
             },
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tokyo+Tower'
           }
@@ -1543,14 +1662,14 @@
           {
             time: '오후 (택1)',
             title: '워너 브라더스 해리포터 스튜디오 vs 료고쿠 여유 산책',
-            desc: '2차 숙소인 료고쿠역에서 도에이 오에도선을 타면 해리포터 스튜디오(도시마엔역)까지 환승 없이 한 번에 갑니다!',
+            desc: '2차 숙소 료고쿠역에서 도에이 오에도선으로 해리포터 스튜디오(도시마엔역)까지 가요. 관람은 3~4시간 정도 잡아 두세요.',
             transit: {
-              badges: [{ cls: 'line-oedo', text: '오에도선 무환승 직통' }],
-              route: '료고쿠역 → 도시마엔역(豊島園駅) 하차 → 도보 2분 (약 35분)',
-              tip: '해리포터 스튜디오는 실내 평지·엘리베이터가 완벽한 배리어프리 공간입니다. (100% 사전예약 필수)'
+              badges: [{ cls: 'line-oedo', text: '오에도선 「光が丘행」 무환승' }],
+              route: '① 무환승: 료고쿠역 → (다이몬·롯폰기·신주쿠 경유) → 도시마엔역(豊島園駅) 약 50~55분\n② 빠른 길: 료고쿠역 → (이이다바시 방면) → 도초마에역(都庁前) 환승 → 도시마엔역 약 45분\n도시마엔역에서 스튜디오까지 도보 약 2분',
+              tip: '①은 행선지가 「光が丘(히카리가오카)」인 열차만 도시마엔까지 가요. 「都庁前」 종착 열차는 도초마에에서 갈아타야 하니 출발 전 행선지를 꼭 확인하세요. 스튜디오는 실내 평지·엘리베이터가 잘 된 배리어프리 공간이에요. (100% 사전예약 필수, 겨울 이벤트 기간이라 매진 주의)'
             },
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=Warner+Bros.+Studio+Tour+Tokyo',
-            planB: '해리포터 예약이 없거나 쉬고 싶다면 료고쿠역 주변 에도 노렌(실내 맛집 거리)과 스미다 호쿠사이 미술관 주변을 여유롭게 산책하세요.'
+            planB: '해리포터 예약이 없거나 쉬고 싶다면 료고쿠역 주변 에도 노렌(실내 맛집 거리)과 스미다 호쿠사이 미술관 주변을 여유롭게 산책하세요. 🎍 1월 1일은 문 닫는 식당이 많으니 저녁 먹을 곳을 미리 정하거나 편의점·마트에서 미리 사 두세요.'
           }
         ]
       },
@@ -1635,13 +1754,14 @@
               tip: '롯폰기역에서 아크힐즈까지는 언덕 구간(도보 12~15분)이 있어 휠체어는 역에서 짧은 택시(기본요금 수준)를 추천해요.'
             },
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tsujihan+ARK+Hills+Tokyo',
-            planB: '🎍 츠지한 아크힐즈점은 1/4까지 신정 휴무인 해가 있습니다. 휴무라면 롯폰기역 직결(엘리베이터 완비) "츠지한 도쿄 미드타운점"을 이용하세요!'
+            planB: '🎍 츠지한 아크힐즈점은 1/4까지 신정 휴무인 해가 있습니다. 휴무라면 롯폰기역 직결(엘리베이터 완비) "츠지한 도쿄 미드타운점"을 이용하세요! 두 곳 모두 예약이 안 되고 카운터석 위주라, 입장 전 휠체어로 앉을 테이블 자리가 있는지 먼저 물어보세요.'
           },
           {
             time: '오후·야경',
-            title: '롯폰기 힐즈 · 게야키자카 · 도쿄타워 야경',
-            desc: '롯폰기 힐즈와 모리 정원, 그리고 도쿄타워가 가장 예쁘게 보이는 포토스팟에서 야경을 감상해요.',
-            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Tokyo'
+            title: '롯폰기 힐즈 · 도쿄 시티뷰 전망대 · 도쿄타워 야경',
+            desc: '롯폰기 힐즈 52층 전망대(도쿄 시티뷰)에서 따뜻하게 실내에서 도쿄타워 야경을 감상해요. 66플라자·모리 정원 쪽에서도 도쿄타워가 잘 보여요.',
+            tip: '게야키자카 일루미네이션은 12/25에 끝나서 1/4에는 불이 꺼져 있어요. 전망대 운영시간·요금은 공식 사이트에서 미리 확인하세요.',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tokyo+City+View+Roppongi+Hills'
           }
         ]
       },
@@ -1664,7 +1784,7 @@
             time: '종일 투어',
             title: '긴자식스 · 이토야 · 몽벨 · 무인양품 · 유니클로',
             desc: '긴자식스(옥상정원·츠타야), 이토야 문구점, 몽벨, 세계 최대 무인양품 긴자점, 유니클로 플래그십을 여유롭게 돌아봐요.',
-            tip: '5곳 모두 평지 도보 5~10분권에 모여 있고 대형 엘리베이터와 다목적 화장실이 잘 갖춰져 있습니다. (여권 지참 시 면세 가능)',
+            tip: '대부분 평지 도보 5~10분권에 모여 있고 대형 엘리베이터와 다목적 화장실이 잘 갖춰져 있습니다. (여권 지참 시 면세 가능) ※ 몽벨은 긴자 매장 위치를 구글지도에서 한 번 확인하세요.',
             mapUrl: 'https://www.google.com/maps/search/?api=1&query=GINZA+SIX+Tokyo'
           }
         ]
@@ -1717,6 +1837,11 @@
             time: '대구 도착',
             title: '대구공항 무사 도착 · 엄마 마중!',
             desc: '대구공항 도착장에서 기다리는 엄마와 반갑게 만나며 8박 9일 여행 완주!'
+          },
+          {
+            time: '이후 (미정)',
+            title: '언니·형부 이후 일정',
+            desc: '효은님 배웅 후 언니·형부의 이동, 숙소 짐 처리, 귀국편을 여기에 적어 두세요. (일정 탭 ✏️ 수정 모드에서 바로 고칠 수 있어요)'
           }
         ]
       }
@@ -1834,7 +1959,7 @@
       { id: 'c4', group: '서류 · 돈 · 통신', label: '교통카드(Suica/PASMO) & 트래블카드', sub: '애플페이/실물카드 잔액 및 해외결제 활성화' },
       { id: 'c5', group: '서류 · 돈 · 통신', label: '소액 엔화 현금 & 동전지갑', sub: '신사·소규모 식당·택시 대비' },
       { id: 'c6', group: '서류 · 돈 · 통신', label: 'eSIM / 로밍 개통 확인', sub: '세 사람 모두 연락 가능 상태 확인' },
-      { id: 'c7', group: '서류 · 돈 · 통신', label: '1/1 해리포터 스튜디오 예약 QR', sub: '방문 확정 시 입장 시간·QR 캡처' },
+      { id: 'c7', group: '서류 · 돈 · 통신', label: '1/1 해리포터 스튜디오 예약 QR', sub: '겨울 이벤트 기간이라 매진 주의 · 지금 예약 후 입장 시간·QR 캡처' },
 
       { id: 'c8', group: '휠체어 · 1/7 단독 귀국 필수', label: '항공사 휠체어 지원 사전신청 확인', sub: '12/30 출국편 + 1/7 여동생 단독 귀국편(WCHR/WCHS)' },
       { id: 'c9', group: '휠체어 · 1/7 단독 귀국 필수', label: '휠체어 크기·무게 스펙 메모', sub: '접었을 때 규격(전동 부품 시 배터리 스펙 포함)' },
@@ -1847,7 +1972,14 @@
       { id: 'c15', group: '겨울 도쿄 · 기내 준비물', label: '자주 쓰는 약 & 상비약 (기내 가방)', sub: '처방약은 영문 처방전 함께 지참 권장' },
       { id: 'c16', group: '겨울 도쿄 · 기내 준비물', label: '핫팩 · 장갑 · 목도리 · 모자', sub: '연말 도쿄 바닷바람·야경 추위 대비' },
       { id: 'c17', group: '겨울 도쿄 · 기내 준비물', label: '보습제 · 립밤 · 안경/렌즈 용품', sub: '겨울 도쿄와 호텔 난방은 매우 건조함' },
-      { id: 'c18', group: '겨울 도쿄 · 기내 준비물', label: '접이식 장바구니 & 지퍼백', sub: '돈키호테·긴자 쇼핑 및 간식 보관용' }
+      { id: 'c18', group: '겨울 도쿄 · 기내 준비물', label: '접이식 장바구니 & 지퍼백', sub: '돈키호테·긴자 쇼핑 및 간식 보관용' },
+
+      { id: 'c19', group: '아직 확인할 것', label: '숙소 3곳 배리어프리 · 짐 보관 문의', sub: '엘리베이터, 현관·욕실 턱, 1/1·1/3 체크인 전 짐 보관 가능 여부' },
+      { id: 'c20', group: '아직 확인할 것', label: '마고메 숙소 정확한 주소·건물명', sub: '택시 카드용 번지·건물명·호실' },
+      { id: 'c21', group: '아직 확인할 것', label: '12/30 동대구→구포 코레일 휠체어석 예매', sub: '휠체어석은 따로 예매' },
+      { id: 'c22', group: '아직 확인할 것', label: '출국·귀국 항공편 시간 입력', sub: '1/7 오전 9시 출발이 비행기 시간(2.5~3시간 전 도착)에 맞는지 확인' },
+      { id: 'c23', group: '아직 확인할 것', label: '12/31 카운트다운 후 귀가 교통', sub: '막차·심야 운행 여부, 안 되면 택시' },
+      { id: 'c24', group: '아직 확인할 것', label: '언니·형부 1/7 이후 일정', sub: '배웅 후 이동, 짐, 귀국편' }
     ];
 
     // =========================
@@ -1926,69 +2058,431 @@
     // =========================
     // SCHEDULE RENDERER
     // =========================
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function fmt(str) { return esc(str).replace(/\n/g, '<br/>'); }
+    function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+    function getSchedule() {
+      return (appState.scheduleOverride && appState.scheduleOverride.length) ? appState.scheduleOverride : SCHEDULE;
+    }
+
     function renderSchedule() {
+      const schedule = getSchedule();
       const grid = document.getElementById('dateGrid');
-      grid.innerHTML = SCHEDULE.map(d => `
+      grid.innerHTML = schedule.map(d => `
         <button class="date-btn ${d.key === activeDay ? 'active' : ''}" onclick="selectDay('${d.key}')">
-          <span class="d-num">${d.key}</span>
-          <span class="d-day">${d.day.slice(0, 1)}</span>
+          <span class="d-num">${esc(d.key)}</span>
+          <span class="d-day">${esc((d.day || '').slice(0, 1))}</span>
         </button>
       `).join('');
 
-      const day = SCHEDULE.find(d => d.key === activeDay) || SCHEDULE[0];
+      const day = schedule.find(d => d.key === activeDay) || schedule[0];
       const container = document.getElementById('dayContent');
 
-      const itemsHtml = day.items.map(item => {
+      const itemsHtml = day.items.map((item, idx) => {
         let transitHtml = '';
-        if (item.transit) {
-          const badges = item.transit.badges.map(b => `<span class="line-badge ${b.cls}">${b.text}</span>`).join('');
+        if (item.transit && (item.transit.route || (item.transit.badges || []).length || item.transit.tip)) {
+          const badges = (item.transit.badges || []).map(b => `<span class="line-badge ${esc(b.cls)}">${esc(b.text)}</span>`).join('');
           transitHtml = `
             <div class="transit-box">
-              <div class="line-badges">${badges}</div>
-              <div class="transit-route">${item.transit.route.replace(/\n/g, '<br/>')}</div>
-              <div class="transit-tip">♿ ${item.transit.tip}</div>
+              ${badges ? `<div class="line-badges">${badges}</div>` : ''}
+              ${item.transit.route ? `<div class="transit-route">${fmt(item.transit.route)}</div>` : ''}
+              ${item.transit.tip ? `<div class="transit-tip">♿ ${fmt(item.transit.tip)}</div>` : ''}
             </div>
           `;
         }
 
-        const tipHtml = item.tip ? `<div class="tip-pill"><strong>💡 팁</strong> · ${item.tip}</div>` : '';
+        const tipHtml = item.tip ? `<div class="tip-pill"><strong>💡 팁</strong> · ${fmt(item.tip)}</div>` : '';
         const planBHtml = item.planB ? `
           <details class="plan-b">
             <summary><span>📌 플랜 B / 신정 주의사항 보기</span><span>▾</span></summary>
-            <p>${item.planB}</p>
+            <p>${fmt(item.planB)}</p>
           </details>
         ` : '';
-        const mapHtml = item.mapUrl ? `
+        const url = safeUrl(item.mapUrl);
+        const mapHtml = url ? `
           <div class="card-actions">
-            <a class="btn-sm" href="${item.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 구글 지도 열기</a>
+            <a class="btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🗺️ 구글 지도 열기</a>
+          </div>
+        ` : '';
+        const editBar = editMode ? `
+          <div class="item-edit-bar">
+            <button class="btn-sm primary grow" onclick="openItemEditor(${idx})">✏️ 이 일정 고치기</button>
+            <button class="btn-sm" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="위로">▲</button>
+            <button class="btn-sm" onclick="moveItem(${idx}, 1)" ${idx === day.items.length - 1 ? 'disabled' : ''} aria-label="아래로">▼</button>
           </div>
         ` : '';
 
         return `
           <article class="timeline-item">
             <div class="tl-top">
-              <span class="tl-time">${item.time}</span>
+              <span class="tl-time">${esc(item.time || '시간 미정')}</span>
             </div>
-            <h3 class="tl-title">${item.title}</h3>
-            <p class="tl-desc">${item.desc}</p>
+            <h3 class="tl-title">${fmt(item.title)}</h3>
+            ${item.desc ? `<p class="tl-desc">${fmt(item.desc)}</p>` : ''}
             ${transitHtml}
             ${tipHtml}
             ${planBHtml}
             ${mapHtml}
+            ${editBar}
           </article>
         `;
       }).join('');
 
+      const emptyHtml = day.items.length ? '' : `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">아직 일정이 없어요.${editMode ? '' : ' 위의 ✏️ 일정 수정을 눌러 추가해 보세요.'}</div>`;
+
       container.innerHTML = `
         <div class="day-head">
           <div>
-            <h2>${day.title}</h2>
-            <p>${day.subtitle}</p>
+            <h2>${fmt(day.title)}</h2>
+            ${day.subtitle ? `<p>${fmt(day.subtitle)}</p>` : ''}
+            ${editMode ? `<button class="day-edit-btn" onclick="openDayEditor()">✏️ 날짜 제목 고치기</button>` : ''}
           </div>
-          <span class="day-badge">${day.badge}</span>
+          ${day.badge ? `<span class="day-badge">${esc(day.badge)}</span>` : ''}
         </div>
         ${itemsHtml}
+        ${emptyHtml}
+        ${editMode ? `<button class="add-item-btn" onclick="openItemEditor(-1)">＋ ${esc(day.key)} 일정 추가</button>` : ''}
       `;
+
+      renderEditChrome();
+    }
+
+    // =========================
+    // SCHEDULE EDITING
+    // =========================
+    let editMode = false;
+    let editingIdx = null;   // -1 = new item, number = existing, 'day' = day header
+    let deleteArmed = false;
+    let resetArmed = false;
+
+    const LINE_RULES = [
+      { cls: 'line-keikyu', words: ['게이큐', '京急', 'keikyu'] },
+      { cls: 'line-oedo', words: ['오에도', '大江戸', 'oedo'] },
+      { cls: 'line-asakusa', words: ['아사쿠사선', '浅草線', 'asakusa'] },
+      { cls: 'line-keisei', words: ['게이세이', '스카이라이너', '액세스', '京成', 'skyliner'] },
+      { cls: 'line-jr', words: ['jr', '야마노테', '기차', 'ktx', '코레일', '신칸센'] },
+      { cls: 'line-taxi', words: ['택시', 'taxi'] },
+      { cls: 'line-walk', words: ['도보', '걸어', 'walk'] }
+    ];
+
+    function guessLineClass(text) {
+      const t = text.toLowerCase();
+      const rule = LINE_RULES.find(r => r.words.some(w => t.includes(w.toLowerCase())));
+      return rule ? rule.cls : 'line-walk';
+    }
+
+    function badgesToText(badges) {
+      return (badges || []).map(b => b.text).join(', ');
+    }
+
+    function textToBadges(text) {
+      return text.split(/[,，]/).map(t => t.trim()).filter(Boolean).map(t => ({ cls: guessLineClass(t), text: t }));
+    }
+
+    function ensureEditableSchedule() {
+      if (!appState.scheduleOverride || !appState.scheduleOverride.length) {
+        appState.scheduleOverride = JSON.parse(JSON.stringify(SCHEDULE));
+      }
+      return appState.scheduleOverride;
+    }
+
+    function currentDayEditable() {
+      const sched = ensureEditableSchedule();
+      return sched.find(d => d.key === activeDay) || sched[0];
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      resetArmed = false;
+      renderSchedule();
+      if (editMode) showToast('수정 모드: 일정마다 ✏️ 버튼이 생겼어요');
+    }
+
+    function renderEditChrome() {
+      const isEdited = !!(appState.scheduleOverride && appState.scheduleOverride.length);
+      const toggle = document.getElementById('editToggle');
+      toggle.classList.toggle('on', editMode);
+      toggle.textContent = editMode ? '✓ 수정 끝내기' : '✏️ 일정 수정';
+      document.getElementById('schedStatus').innerHTML = isEdited
+        ? '<b>● 수정한 일정</b> · 이 폰에 저장돼 있어요'
+        : '날짜를 누르면 그날 일정이 보여요.';
+
+      const panel = document.getElementById('editPanel');
+      if (!editMode) { panel.innerHTML = ''; return; }
+      panel.innerHTML = `
+        <div class="edit-panel">
+          고친 내용은 <b>이 폰에만</b> 바로 저장돼요. 언니·형부·효은님 폰에도 똑같이 보이게 하려면 <b>공유 링크</b>를 보내 주세요. 받은 사람이 링크를 열면 같은 일정으로 바뀌어요.
+          <div class="card-actions">
+            <button class="btn-sm primary" onclick="shareSchedule()">📤 수정한 일정 공유 링크</button>
+            <button class="btn-sm danger ${resetArmed ? 'armed' : ''}" onclick="resetSchedule()">${resetArmed ? '정말 되돌릴까요? 한 번 더' : '↩ 처음 일정으로 되돌리기'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditorShell(html) {
+      document.getElementById('editBody').innerHTML = html;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditor() {
+      document.getElementById('editModal').classList.remove('open');
+      editingIdx = null;
+      deleteArmed = false;
+    }
+
+    function openItemEditor(idx) {
+      const day = getSchedule().find(d => d.key === activeDay) || getSchedule()[0];
+      const isNew = idx < 0;
+      const item = isNew ? {} : day.items[idx];
+      const tr = item.transit || {};
+      editingIdx = idx;
+      deleteArmed = false;
+      openEditorShell(`
+        <div class="modal-header">
+          <h3>${isNew ? '＋ 새 일정 추가' : '✏️ 일정 고치기'} · ${esc(day.key)}</h3>
+          <button class="close-btn" onclick="closeEditor()" aria-label="닫기">✕</button>
+        </div>
+
+        <label class="field-label">시간 (예: 10:00, 오전, 점심)</label>
+        <input class="input-field" id="ed_time" value="${esc(item.time)}" placeholder="예: 14:30 입장" />
+
+        <label class="field-label">제목 *</label>
+        <input class="input-field" id="ed_title" value="${esc(item.title)}" placeholder="예: 해리포터 스튜디오" />
+
+        <label class="field-label">설명</label>
+        <textarea class="input-field" id="ed_desc" placeholder="무엇을 하는지 적어 주세요">${esc(item.desc)}</textarea>
+
+        <label class="field-label">🚇 이동 경로</label>
+        <textarea class="input-field" id="ed_route" placeholder="예: 료고쿠역 → 도시마엔역 (약 50분)">${esc(tr.route)}</textarea>
+        <div class="hint">줄을 바꾸면 ① ② 처럼 여러 경로를 적을 수 있어요.</div>
+
+        <label class="field-label">노선 표시 (쉼표로 구분)</label>
+        <input class="input-field" id="ed_badges" value="${esc(badgesToText(tr.badges))}" placeholder="예: 오에도선, 택시 약 6km" />
+        <div class="hint">게이큐·아사쿠사선·오에도선·JR·게이세이·택시·도보를 쓰면 노선 색이 자동으로 붙어요.</div>
+
+        <label class="field-label">♿ 이동 팁</label>
+        <textarea class="input-field" id="ed_ttip" placeholder="예: 다이몬역 지하 엘리베이터 환승">${esc(tr.tip)}</textarea>
+
+        <label class="field-label">💡 팁</label>
+        <textarea class="input-field" id="ed_tip" placeholder="예: 예약 QR 캡처해 두기">${esc(item.tip)}</textarea>
+
+        <label class="field-label">📌 플랜 B / 주의사항</label>
+        <textarea class="input-field" id="ed_planB" placeholder="예: 휴무면 소라마치로">${esc(item.planB)}</textarea>
+
+        <label class="field-label">🗺️ 구글 지도 링크</label>
+        <input class="input-field" id="ed_map" value="${esc(item.mapUrl)}" placeholder="https://maps.app.goo.gl/..." inputmode="url" />
+
+        <div class="sheet-actions">
+          ${isNew ? '' : `<button class="btn-sm danger" id="ed_delete" onclick="deleteEditingItem()">🗑 삭제</button>`}
+          <button class="btn-sm" onclick="closeEditor()">취소</button>
+          <button class="btn-sm primary" onclick="saveItemEditor()">💾 저장</button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById(isNew ? 'ed_time' : 'ed_title').focus({ preventScroll: true }), 50);
+    }
+
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function saveItemEditor() {
+      const title = val('ed_title');
+      if (!title) { showToast('제목을 적어 주세요'); document.getElementById('ed_title').focus(); return; }
+      const day = currentDayEditable();
+      const old = editingIdx >= 0 ? day.items[editingIdx] : {};
+      const item = { ...old, time: val('ed_time'), title, desc: val('ed_desc') };
+      const route = val('ed_route'), badgesText = val('ed_badges'), ttip = val('ed_ttip');
+      if (route || badgesText || ttip) {
+        item.transit = { badges: textToBadges(badgesText), route, tip: ttip };
+      } else {
+        delete item.transit;
+      }
+      ['tip', 'planB'].forEach(k => { const v = val('ed_' + k); if (v) item[k] = v; else delete item[k]; });
+      const map = val('ed_map');
+      if (map) item.mapUrl = map; else delete item.mapUrl;
+
+      if (editingIdx >= 0) day.items[editingIdx] = item; else day.items.push(item);
+      saveState();
+      closeEditor();
+      renderSchedule();
+      showToast('일정이 저장되었습니다.');
+    }
+
+    function deleteEditingItem() {
+      const btn = document.getElementById('ed_delete');
+      if (!deleteArmed) {
+        deleteArmed = true;
+        btn.classList.add('armed');
+        btn.textContent = '한 번 더 누르면 삭제';
+        return;
+      }
+      const day = currentDayEditable();
+      day.items.splice(editingIdx, 1);
+      saveState();
+      closeEditor();
+      renderSchedule();
+      showToast('일정을 삭제했어요.');
+    }
+
+    function moveItem(idx, dir) {
+      const day = currentDayEditable();
+      const to = idx + dir;
+      if (to < 0 || to >= day.items.length) return;
+      [day.items[idx], day.items[to]] = [day.items[to], day.items[idx]];
+      saveState();
+      renderSchedule();
+    }
+
+    function openDayEditor() {
+      const day = getSchedule().find(d => d.key === activeDay) || getSchedule()[0];
+      editingIdx = 'day';
+      openEditorShell(`
+        <div class="modal-header">
+          <h3>✏️ ${esc(day.key)} 날짜 제목 고치기</h3>
+          <button class="close-btn" onclick="closeEditor()" aria-label="닫기">✕</button>
+        </div>
+        <label class="field-label">제목</label>
+        <input class="input-field" id="ed_dtitle" value="${esc(day.title)}" />
+        <label class="field-label">한 줄 설명</label>
+        <textarea class="input-field" id="ed_dsub">${esc(day.subtitle)}</textarea>
+        <label class="field-label">오른쪽 배지 (예: 숙소 이동, 쇼핑 데이)</label>
+        <input class="input-field" id="ed_dbadge" value="${esc(day.badge)}" />
+        <div class="sheet-actions">
+          <button class="btn-sm" onclick="closeEditor()">취소</button>
+          <button class="btn-sm primary" onclick="saveDayEditor()">💾 저장</button>
+        </div>
+      `);
+    }
+
+    function saveDayEditor() {
+      const day = currentDayEditable();
+      day.title = val('ed_dtitle') || day.title;
+      day.subtitle = val('ed_dsub');
+      day.badge = val('ed_dbadge');
+      saveState();
+      closeEditor();
+      renderSchedule();
+      showToast('날짜 제목이 저장되었습니다.');
+    }
+
+    function resetSchedule() {
+      if (!resetArmed) { resetArmed = true; renderEditChrome(); return; }
+      resetArmed = false;
+      delete appState.scheduleOverride;
+      saveState();
+      renderSchedule();
+      showToast('처음 일정으로 되돌렸어요.');
+    }
+
+    // ---- Share link (schedule packed into the URL, no server needed) ----
+    function bytesToB64url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64urlToBytes(str) {
+      const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    async function packSchedule(data) {
+      const raw = new TextEncoder().encode(JSON.stringify(data));
+      if (window.CompressionStream) {
+        const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+        const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+        return 'z' + bytesToB64url(buf);
+      }
+      return 'p' + bytesToB64url(raw);
+    }
+    async function unpackSchedule(code) {
+      const kind = code[0];
+      let bytes = b64urlToBytes(code.slice(1));
+      if (kind === 'z') {
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+      let data = JSON.parse(new TextDecoder().decode(bytes));
+      if (data && Array.isArray(data.d)) {
+        // only the changed days were sent: lay them over the original schedule
+        const base = JSON.parse(JSON.stringify(SCHEDULE));
+        data.d.forEach(day => {
+          const i = base.findIndex(b => b.key === day.key);
+          if (i >= 0) base[i] = day;
+        });
+        data = base;
+      }
+      if (!Array.isArray(data) || !data.every(d => d && d.key && Array.isArray(d.items))) throw new Error('bad');
+      return data;
+    }
+
+    async function shareSchedule() {
+      try {
+        const changed = getSchedule().filter(day => {
+          const orig = SCHEDULE.find(o => o.key === day.key);
+          return !orig || JSON.stringify(orig) !== JSON.stringify(day);
+        });
+        if (!changed.length) { showToast('아직 고친 일정이 없어요.'); return; }
+        const code = await packSchedule({ v: 2, d: changed });
+        const url = location.origin + location.pathname + '#s=' + code;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: '도쿄여행 수정 일정', text: '수정한 도쿄여행 일정이에요. 링크를 열면 일정이 바뀌어요.', url });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        await navigator.clipboard.writeText(url);
+        showToast('공유 링크를 복사했어요. 카톡에 붙여넣어 보내세요!');
+      } catch (e) {
+        showToast('링크를 만들지 못했어요. 다시 시도해 주세요.');
+      }
+    }
+
+    let pendingShared = null;
+    async function checkSharedLink() {
+      const m = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);
+      if (!m) return;
+      try {
+        pendingShared = await unpackSchedule(m[1]);
+      } catch (e) {
+        showToast('공유 링크를 읽지 못했어요.');
+        return;
+      }
+      document.getElementById('sharedBanner').innerHTML = `
+        <div class="shared-banner">
+          📩 <b>공유받은 일정</b>이 있어요. 이 폰의 일정을 이걸로 바꿀까요?
+          <div class="card-actions">
+            <button class="btn-sm coral" onclick="applySharedSchedule()">✓ 이 일정으로 바꾸기</button>
+            <button class="btn-sm" onclick="dismissShared()">그냥 두기</button>
+          </div>
+        </div>
+      `;
+      switchTab('schedule');
+    }
+    function clearHash() {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    function applySharedSchedule() {
+      if (!pendingShared) return;
+      appState.scheduleOverride = pendingShared;
+      pendingShared = null;
+      saveState();
+      document.getElementById('sharedBanner').innerHTML = '';
+      clearHash();
+      renderSchedule();
+      showToast('공유받은 일정으로 바꿨어요.');
+    }
+    function dismissShared() {
+      pendingShared = null;
+      document.getElementById('sharedBanner').innerHTML = '';
+      clearHash();
     }
 
     function selectDay(key) {
@@ -2295,6 +2789,7 @@
     renderChecklist();
     renderStays();
     loadSoloReturnInputs();
+    checkSharedLink();
   </script>
 </body>
 </html>
